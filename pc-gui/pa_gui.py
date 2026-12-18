@@ -9,10 +9,12 @@ Features: Pico discovery (incl. BOOTSEL detection), firmware handshake, layered
 self-test, LED modulation 200 Hz - 10 kHz, FFT of the microphone stream (up to
 5 s long, power averaged) with harmonic markers and SNR, lock-in amplitude/phase
 strip charts with averaging and dark subtraction, time-domain and
-pulse-synchronous views, frequency sweep, recorded sweeps (one .txt with the
-metadata, the raw blocks and samples and the analysed amplitude and phase, in
-the photoacoustic-data folder, see pa_record.py), CSV logging with full
-settings context, config save/load, heartbeat safety.
+pulse-synchronous views, frequency sweep, recorded measurements (Measurement:
+a named FFT run with a chosen frame length and number of averages, and recorded
+sweeps; each is one .txt with the metadata, the result, every block's lock-in
+values and raw samples, in photoacoustic-data/<YYMMDD>/<NNN>_<name>.txt, see
+pa_record.py), CSV logging with full settings context, config save/load,
+heartbeat safety.
 """
 
 import csv
@@ -34,7 +36,7 @@ try:
         QDoubleSpinBox, QSpinBox, QCheckBox, QGroupBox, QFormLayout, QVBoxLayout,
         QHBoxLayout, QTabWidget, QPlainTextEdit, QFileDialog, QMessageBox, QDialog,
         QTableWidget, QTableWidgetItem, QLineEdit, QSplitter, QScrollArea, QHeaderView,
-        QSizePolicy, QInputDialog,
+        QSizePolicy, QInputDialog, QProgressBar,
     )
 except ImportError as _e:
     _conda = "conda" in sys.prefix.lower() or "conda" in getattr(sys, "base_prefix", "").lower()
@@ -56,13 +58,16 @@ from pa_device import PADevice, list_ports, find_bootsel_drive
 
 pg.setConfigOptions(antialias=False, background="w", foreground="k")
 
-GUI_VERSION = "1.1.0"
+GUI_VERSION = "1.2.0"
 HISTORY_S = 120
 RECORD_WRITE_DELAY_MS = 500         # the last block's raw samples follow its data line
 BURST_EVERY = 1                     # raw block every 100 ms: gap-free stream for the FFT
 FFT_LENGTHS_S = (0.1, 0.5, 1.0, 2.0, 5.0)
 FFT_MAX_AVG = 64
 FOLD_BINS = 128                     # phase bins of the pulse-synchronous average
+MEAS_MAX_BLOCKS = 100               # FFT frames of a measurement: up to 10 s (0.1 Hz bins)
+MEAS_MAX_FRAMES = 1000
+RECORD_WARN_MB = 200                # ask before a record this large
 STATUS_COLORS = {"pass": "#2e7d32", "fail": "#c62828", "warn": "#ef6c00",
                  "skip": "#757575", "?": "#9e9e9e"}
 
@@ -78,6 +83,22 @@ def led_label(text):
 def set_led(lab, state):
     lab.setStyleSheet("QLabel{border-radius:4px;padding:3px;color:white;font-weight:bold;background:%s}"
                       % STATUS_COLORS.get(state, "#9e9e9e"))
+
+
+def rec_label(rec):
+    """Short name of a record: the file name without .txt."""
+    return os.path.splitext(os.path.basename(rec.path))[0]
+
+
+def fmt_duration(sec):
+    sec = max(0.0, sec)
+    if sec < 10:
+        return "%.1f s" % sec
+    if sec < 60:
+        return "%d s" % math.ceil(sec)
+    if sec < 3600:
+        return "%d min %02d s" % divmod(int(round(sec)), 60)
+    return "%d h %02d min" % divmod(int(round(sec / 60)), 60)
 
 
 class Sequence:
@@ -212,6 +233,9 @@ class MainWindow(QMainWindow):
         self.sweep_freq_backup = None
         self.sweep_stale = 0                # blocks still at the old frequency after a sweep step
         self.record = None                  # pa_record.SweepRecord of the sweep being recorded
+        self.meas = None                    # pa_record.FftRecord of the measurement running or being saved
+        self.spec_hold = None               # FftRecord shown in the FFT tab instead of the live spectrum
+        self.spec_export = None             # what Export CSV writes next to the spectrum
         self.last_status = None
         self.check_seq = None
         self.check_vals = {"off": [], "on": []}
@@ -271,7 +295,7 @@ class MainWindow(QMainWindow):
         top.addWidget(self.light_state)
         self.btn_kill = QPushButton("LIGHT OFF")
         self.btn_kill.setStyleSheet("QPushButton{background:#c62828;color:white;font-weight:bold;padding:8px 18px;font-size:14px}")
-        self.btn_kill.clicked.connect(lambda: self.set_light(False))
+        self.btn_kill.clicked.connect(self.kill_light)
         top.addWidget(self.btn_kill)
         root.addLayout(top)
 
@@ -289,6 +313,7 @@ class MainWindow(QMainWindow):
         lv.addWidget(self._group_excitation())
         lv.addWidget(self._group_adc())
         lv.addWidget(self._group_measurement())
+        lv.addWidget(self._group_display())
         lv.addWidget(self._group_sweep())
         lv.addWidget(self._group_calibration())
         lv.addWidget(self._group_logging())
@@ -362,13 +387,62 @@ class MainWindow(QMainWindow):
         return g
 
     def _group_measurement(self):
-        g = QGroupBox("Measurement")
+        g = QGroupBox("Measurement (recorded FFT)")
+        f = QFormLayout(g)
+        self.meas_name = QLineEdit()
+        self.meas_name.setPlaceholderText("e.g. swir_covered")
+        self.meas_name.setToolTip("Saved as photoacoustic-data/<YYMMDD>/<NNN>_<name>.txt; NNN counts up in the "
+                                  "day's folder (001, 002, ...). The settings go into the file, not the name.")
+        f.addRow("Name", self.meas_name)
+        self.meas_note = QLineEdit()
+        self.meas_note.setPlaceholderText("optional: sample, LED position, ...")
+        self.meas_note.setToolTip("Saved in the file's header when the measurement ends, so it can be typed "
+                                  "while it runs")
+        f.addRow("Note", self.meas_note)
+        self.meas_blocks = QSpinBox()
+        self.meas_blocks.setRange(1, MEAS_MAX_BLOCKS)
+        self.meas_blocks.setValue(10)
+        self.meas_blocks.setSuffix(" blocks (x100 ms)")
+        self.meas_blocks.setToolTip("Length of one FFT frame: 10 blocks = 1 s = 1 Hz bins")
+        f.addRow("FFT length", self.meas_blocks)
+        self.meas_frames = QSpinBox()
+        self.meas_frames.setRange(1, MEAS_MAX_FRAMES)
+        self.meas_frames.setValue(25)
+        self.meas_frames.setSuffix(" frames")
+        self.meas_frames.setToolTip("Hann-windowed frames, 50 % overlap, power-averaged")
+        f.addRow("Averages", self.meas_frames)
+        self.meas_info = QLabel("")
+        f.addRow(self.meas_info)
+        self.meas_blocks.valueChanged.connect(self.update_meas_info)
+        self.meas_frames.valueChanged.connect(self.update_meas_info)
+        row = QHBoxLayout()
+        self.btn_meas = QPushButton("Run")
+        self.btn_meas.setStyleSheet("QPushButton{font-weight:bold;padding:4px 14px}")
+        self.btn_meas.setToolTip("Measure at the current settings (the light as it is), show the spectrum in the "
+                                 "FFT tab and save everything in one file")
+        self.btn_meas.clicked.connect(self.toggle_measurement)
+        self.meas_bar = QProgressBar()
+        self.meas_bar.setRange(0, 1000)
+        self.meas_bar.setValue(0)
+        self.meas_bar.setFormat("")
+        row.addWidget(self.btn_meas)
+        row.addWidget(self.meas_bar, 1)
+        f.addRow(row)
+        self.meas_label = QLabel("")
+        self.meas_label.setWordWrap(True)
+        f.addRow(self.meas_label)
+        self.update_meas_info()
+        return g
+
+    def _group_display(self):
+        g = QGroupBox("Display")
         f = QFormLayout(g)
         self.avg_spin = QSpinBox()
         self.avg_spin.setRange(1, 600)
         self.avg_spin.setValue(10)
         self.avg_spin.setSuffix(" blocks (x100 ms)")
-        f.addRow("Averaging", self.avg_spin)
+        self.avg_spin.setToolTip("Running average of the Lock-in tab (not used by recorded measurements)")
+        f.addRow("Lock-in average", self.avg_spin)
         self.units_combo = QComboBox()
         self.units_combo.addItems(["dBFS", "mPa (peak)"])
         f.addRow("Amplitude units", self.units_combo)
@@ -456,7 +530,8 @@ class MainWindow(QMainWindow):
         row = QHBoxLayout()
         self.data_dir_label = QLabel(self.data_dir)
         self.data_dir_label.setWordWrap(True)
-        self.data_dir_label.setToolTip("Recorded sweeps, logs and exports are saved here")
+        self.data_dir_label.setToolTip("Measurements and recorded sweeps (in a folder per day), logs and "
+                                       "exports are saved here")
         self.btn_open_data = QPushButton("Open")
         self.btn_open_data.setMaximumWidth(50)
         self.btn_open_data.clicked.connect(lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(self.data_dir)))
@@ -566,6 +641,11 @@ class MainWindow(QMainWindow):
         self.chk_zoom.stateChanged.connect(lambda _: self.redraw_spectrum(rescale=True))
         row.addWidget(self.chk_zoom)
         row.addStretch()
+        self.btn_fft_live = QPushButton("Back to live")
+        self.btn_fft_live.setToolTip("The tab shows the spectrum of the last measurement: show the live spectrum")
+        self.btn_fft_live.clicked.connect(self.release_spectrum)
+        self.btn_fft_live.setVisible(False)
+        row.addWidget(self.btn_fft_live)
         self.btn_fft_export = QPushButton("Export CSV")
         self.btn_fft_export.clicked.connect(self.export_spectrum)
         row.addWidget(self.btn_fft_export)
@@ -703,6 +783,8 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage("Disconnected")
             if self.sweep:
                 self.abort_sweep("disconnected")
+            if self.measuring():
+                self.finish_measurement("aborted: disconnected")
 
     def on_no_id(self):
         if not self.dev.is_open() or self.fw is not None:
@@ -746,8 +828,9 @@ class MainWindow(QMainWindow):
 
     def on_status(self, msg):
         self.last_status = msg
-        if self.record is not None and not self.record.written:
-            self.record.status_msgs.append(msg)
+        for rec in (self.record, self.meas):
+            if rec is not None and not rec.written:
+                rec.status_msgs.append(msg)
         adc = msg.get("adc", {})
         set_led(self.led_clk, "pass" if adc.get("clock_ok") else "fail")
         self.show_light(bool(msg.get("light")))
@@ -873,7 +956,11 @@ class MainWindow(QMainWindow):
         self.curve_ph_raw.setData(tt, np.degrees(np.angle(zz)))
         self.curve_ph.setData(tt, np.fromiter(self.ph_hist, float))
 
-        # sequences and logging
+        # sequences, measurement and logging
+        if self.meas is not None and not self.meas.finished:
+            why = self.meas.add_block(msg)
+            if why:
+                self.finish_measurement("aborted: " + why)
         if self.sweep:
             self.sweep.feed(msg)
         if self.check_seq:
@@ -904,6 +991,8 @@ class MainWindow(QMainWindow):
     def on_burst(self, samples, meta):
         if self.record is not None:
             self.record.add_burst(samples, meta)
+        if self.meas is not None:
+            self.feed_measurement(samples, meta)
         x = samples.astype(np.float64) / 32768.0
         fs = meta.get("fs", pa_limits.FS)
         self.last_burst = (x, meta)
@@ -934,25 +1023,44 @@ class MainWindow(QMainWindow):
             self.fft_frames.append((spec.real ** 2 + spec.imag ** 2).astype(np.float32))
             self.fft_buf = self.fft_buf[n // 2:]
             new = True
+        if self.spec_hold is not None:
+            return                          # the tab shows a measurement's spectrum
         if new:
             self.redraw_spectrum()
         elif not self.fft_frames:
             self.spec_label.setText("collecting %.1f of %.1f s" % (len(self.fft_buf) / fs, n / fs))
 
     def redraw_spectrum(self, rescale=False):
-        if not self.fft_frames:
-            return
-        k = min(self.fft_avg.value(), len(self.fft_frames))
-        power = np.mean(np.array(list(self.fft_frames)[-k:]), axis=0)
-        mag = 2.0 * np.sqrt(power) / self.fft_win.sum()      # sine peak, 1.0 = full scale
-        db = 20 * np.log10(np.maximum(mag, 1e-12))
-        f = np.fft.rfftfreq(self.fft_n, 1.0 / self.fft_fs)
+        """Draw the live spectrum, or the spectrum of the measurement in self.spec_hold."""
+        rec = self.spec_hold
+        if rec is not None:
+            f, db = rec.spectrum()
+            if f is None:
+                self.spec_label.setText("%s: collecting the first frame" % rec_label(rec))
+                return
+            k, kmax, fmod = rec.frames_done, rec.frames_planned, rec.f_mod() or self.freq_actual
+            ref = rec.blocks[0] if rec.blocks else {}
+            gain, light = ref.get("gain", self.gain_spin.value()), bool(ref.get("light"))
+            source = "%s, %s: " % (rec_label(rec), "light on" if light else "light off")
+            self.spec_export = dict(f_mod=fmod, light=light, gain=gain, len_s=rec.n / rec.fs, frames=k)
+        else:
+            if not self.fft_frames:
+                return
+            k, kmax = min(self.fft_avg.value(), len(self.fft_frames)), self.fft_avg.value()
+            power = np.mean(np.array(list(self.fft_frames)[-k:]), axis=0)
+            mag = 2.0 * np.sqrt(power) / self.fft_win.sum()      # sine peak, 1.0 = full scale
+            db = 20 * np.log10(np.maximum(mag, 1e-12))
+            f = np.fft.rfftfreq(self.fft_n, 1.0 / self.fft_fs)
+            fmod = self.freq_actual
+            gain = self.last_data.get("gain", self.gain_spin.value()) if self.last_data else self.gain_spin.value()
+            source = ""
+            self.spec_export = dict(f_mod=fmod, light=self.light_on, gain=self.gain_spin.value(),
+                                    len_s=self.fft_n / self.fft_fs, frames=k)
         self.spec_freqs, self.spec_db = f, db
         logx = self.chk_logx.isChecked()
         self.plot_spec.setLogMode(x=logx, y=False)
         self.curve_spec.setData(f[1:], db[1:])
         xpos = (lambda v: math.log10(v)) if logx else (lambda v: v)
-        fmod = self.freq_actual
         for m in self.spec_markers:
             self.plot_spec.removeItem(m)
         self.spec_markers = []
@@ -963,26 +1071,27 @@ class MainWindow(QMainWindow):
             line = pg.InfiniteLine(xpos(fh), angle=90, pen=pg.mkPen("#c62828" if h == 1 else "#ef9a9a", style=Qt.DashLine))
             self.plot_spec.addItem(line)
             self.spec_markers.append(line)
-        # noise estimate: median of bins within +-300 Hz of f_mod, excluding +-2 bins around harmonics
-        df = f[1] - f[0]
-        sel = (np.abs(f - fmod) <= 300) & (f > 20)
-        for h in range(1, 8):
-            sel &= np.abs(f - fmod * h) > 2.5 * df
-        if sel.any():
-            self.noise_db = float(np.median(db[sel]))
-            # f_mod falls between bins in general: take the largest of the nearest three
-            ibin = int(round(fmod / df))
-            peak_db = float(db[max(0, ibin - 1):ibin + 2].max())
-            gain = self.last_data.get("gain", self.gain_spin.value()) if self.last_data else self.gain_spin.value()
+        sm = pa_record.spectrum_metrics(f, db, fmod)
+        if sm["noise_dbfs"] is not None and sm["peak_dbfs"] is not None:
+            self.noise_db = sm["noise_dbfs"]
             self.spec_label.setText(
-                "f_mod %.2f Hz, peak bin: %s (%.1f dBFS)   noise near f_mod: %.1f dBFS/bin   SNR %.1f dB   "
+                "%sf_mod %.2f Hz, peak bin: %s (%.1f dBFS)   noise near f_mod: %.1f dBFS/bin   SNR %.1f dB   "
                 "bins %.2f Hz, %d of %d frames averaged" % (
-                    fmod, self.fmt_amp(10 ** (peak_db / 20), gain), peak_db, self.noise_db,
-                    peak_db - self.noise_db, df, k, self.fft_avg.value()))
+                    source, fmod, self.fmt_amp(10 ** (sm["peak_dbfs"] / 20), gain), sm["peak_dbfs"],
+                    sm["noise_dbfs"], sm["snr_db"], sm["bin_hz"], k, kmax))
         if self.chk_zoom.isChecked():
             self.plot_spec.setXRange(xpos(max(f[1], fmod - 500)), xpos(fmod + 500), padding=0)
         elif rescale:
             self.set_spec_range(logx)
+
+    def release_spectrum(self):
+        """Back from a measurement's spectrum to the live one."""
+        if self.measuring():
+            return
+        self.spec_hold = None
+        self.btn_fft_live.setVisible(False)
+        self.spec_label.setText("waiting for samples")
+        self.redraw_spectrum()
 
     def set_spec_range(self, logx):
         """Default spectrum axes: 0 .. 20 kHz (20 Hz .. 20 kHz on a log axis), -150 .. 0 dBFS."""
@@ -993,19 +1102,19 @@ class MainWindow(QMainWindow):
         self.plot_spec.setYRange(-150.0, 0.0, padding=0)
 
     def export_spectrum(self):
-        if self.spec_db is None:
+        if self.spec_db is None or self.spec_export is None:
             return
         path, _ = QFileDialog.getSaveFileName(self, "Export FFT", os.path.join(self.data_dir, "fft.csv"),
                                               "CSV (*.csv)")
         if not path:
             return
-        k = min(self.fft_avg.value(), len(self.fft_frames))
+        e = self.spec_export
         with open(path, "w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(["freq_hz", "amp_dbfs", "f_mod_hz", "light", "gain_db", "fft_len_s", "frames_averaged"])
             for f, db in zip(self.spec_freqs, self.spec_db):
-                w.writerow(["%.4f" % f, "%.2f" % db, "%.4f" % self.freq_actual, int(self.light_on),
-                            self.gain_spin.value(), self.fft_n / self.fft_fs, k])
+                w.writerow(["%.4f" % f, "%.2f" % db, "%.4f" % e["f_mod"], int(e["light"]),
+                            e["gain"], e["len_s"], e["frames"]])
         self.log("FFT exported to " + path)
 
     # ------------------------------------------------ synchronous average -----
@@ -1068,19 +1177,24 @@ class MainWindow(QMainWindow):
                                            self.sweep_points.value(), log), log
 
     def update_sweep_buttons(self):
+        """Sweeps and measurements take turns: one at a time."""
+        measuring = self.meas is not None
         self.btn_sweep.setText("Abort sweep" if self.sweep else "Run sweep")
-        self.btn_record.setEnabled(self.sweep is None and self.record is None)
+        self.btn_sweep.setEnabled(not measuring)
+        self.btn_record.setEnabled(self.sweep is None and self.record is None and not measuring)
+        self.btn_meas.setEnabled(self.sweep is None and self.record is None
+                                 and (self.meas is None or not self.meas.finished))
 
     def toggle_sweep(self):
         if self.sweep:
             self.abort_sweep("aborted by user")
             return
-        if self.record is None:
+        if self.record is None and self.meas is None:
             self.start_sweep()
 
     def record_sweep(self):
-        """Ask for a name, then run the sweep and save it as <name>.txt in the data folder."""
-        if self.sweep or self.record is not None:
+        """Ask for a name, then run the sweep and save it as <YYMMDD>/<NNN>_<name>.txt in the data folder."""
+        if self.sweep or self.record is not None or self.meas is not None:
             return
         if not self.dev.is_open() or not self.fw:
             QMessageBox.warning(self, "Not connected", "Connect to the device first.")
@@ -1090,7 +1204,7 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "Sweep", "Choose a wider range.")
             return
         size_mb = len(freqs) * self.sweep_blocks.value() * pa_limits.BLOCK * 6.2e-6   # ~6 characters per sample
-        if size_mb > 200:
+        if size_mb > RECORD_WARN_MB:
             ans = QMessageBox.question(self, "Record sweep",
                                        "%d frequencies x %d blocks: the record will be about %.0f MB of text "
                                        "(raw samples included).\n\nRecord anyway?" % (
@@ -1108,42 +1222,60 @@ class MainWindow(QMainWindow):
             self.start_sweep(record=target)
 
     def ask_record_name(self):
-        """(name, path) for a new record, or None if cancelled."""
-        text = ""
+        """(name, number, path) for a new sweep record, or None if cancelled. The name field of the Measurement
+        box is offered."""
+        text = self.meas_name.text()
         while True:
+            folder = pa_record.day_folder(self.data_dir)
             text, ok = QInputDialog.getText(
-                self, "Record sweep", "Name of the record. It is saved as <name>.txt in\n%s" % self.data_dir,
-                QLineEdit.EchoMode.Normal, text)
+                self, "Record sweep", "Name of the record. It is saved as %03d_<name>.txt in\n%s" % (
+                    pa_record.next_number(folder), folder), QLineEdit.EchoMode.Normal, text)
             if not ok:
                 return None
             name = pa_record.clean_name(text)
-            if not name:
-                QMessageBox.warning(self, "Record sweep", "Type a name for the record.")
-                continue
-            path = os.path.join(self.data_dir, name + ".txt")
-            if os.path.exists(path):
-                ans = QMessageBox.question(self, "Record sweep",
-                                           "%s.txt already exists in the data folder.\n\nReplace it?" % name)
-                if ans != QMessageBox.StandardButton.Yes:
-                    continue
-            return name, path
+            if name:
+                return (name,) + pa_record.numbered_path(self.data_dir, name)
+            QMessageBox.warning(self, "Record sweep", "Type a name for the record.")
 
-    def record_metadata(self, freqs, log):
-        """Header sections of a record: everything known about the device and the settings at the start."""
+    def extra_metadata(self):
+        """Header sections a derived GUI adds to every record (before "gui settings")."""
+        return []
+
+    def common_metadata(self):
+        """Header sections every record shares: software, device, calibration."""
         from PySide6 import __version__ as pyside_version
         fw = {k: v for k, v in (self.fw or {}).items() if k != "type"}
-        dark = "none"
-        if self.z_dark is not None:
-            dark = "%.3f dBFS at %+.2f deg, taken at %.4f Hz; not subtracted in this record" % (
-                pa_limits.dbfs(abs(self.z_dark)), math.degrees(np.angle(self.z_dark)),
-                pa_limits.snap_frequency(self.freq_spin.value())[1] if self.dark_p is None
-                else pa_limits.BCLK_PER_FRAME * pa_limits.FS / self.dark_p)
         return [
             ("software", [
                 ("gui", "pa_gui %s" % GUI_VERSION), ("standalone_build", bool(getattr(sys, "frozen", False))),
                 ("python", platform.python_version()), ("pyside6", pyside_version), ("pyqtgraph", pg.__version__),
                 ("numpy", np.__version__), ("os", platform.platform())]),
             ("device", [("port", self.dev.port)] + [("firmware." + k, v) for k, v in fw.items()]),
+        ], [
+            ("calibration", [
+                ("mic_sensitivity_dbv_pa", self.cal.mic_sens_dbv_pa),
+                ("adc_full_scale_vrms_at_0db", self.cal.adc_fs_vrms),
+                ("mpa_peak_from_fs", "amp_fs * adc_full_scale_vrms * sqrt(2) / 10^(adc_gain_db / 20) "
+                                     "/ 10^(mic_sensitivity_dbv_pa / 20) * 1000")]),
+        ]
+
+    def dark_description(self):
+        if self.z_dark is None:
+            return "none"
+        return "%.3f dBFS at %+.2f deg, taken at %.4f Hz; not subtracted in this record" % (
+            pa_limits.dbfs(abs(self.z_dark)), math.degrees(np.angle(self.z_dark)),
+            pa_limits.snap_frequency(self.freq_spin.value())[1] if self.dark_p is None
+            else pa_limits.BCLK_PER_FRAME * pa_limits.FS / self.dark_p)
+
+    PHASE_DEFINITION = ("lag of the microphone signal behind the LED rising edge, as seen at the ADC output; "
+                        "for the physical response subtract the ADC group delay, "
+                        "360 * f * firmware.adc_latency_samples / firmware.fs degrees, and the high-pass "
+                        "filter's lead, atan(firmware.hpf_hz / f) (README, Reading the numbers)")
+
+    def record_metadata(self, freqs, log):
+        """Header sections of a sweep record: everything known about the device and the settings at the start."""
+        head, tail = self.common_metadata()
+        return head + [
             ("sweep", [
                 ("from_hz", self.sweep_from.value()), ("to_hz", self.sweep_to.value()),
                 ("points_requested", self.sweep_points.value()), ("spacing", "log" if log else "linear"),
@@ -1154,21 +1286,13 @@ class MainWindow(QMainWindow):
                               "seen while a step settled are not recorded")]),
             ("measurement", [
                 ("adc_gain_db", self.gain_spin.value()), ("modulation_on_at_start", self.light_on),
-                ("modulation_hz_before_sweep", self.freq_actual), ("dark_reference", dark)]),
-            ("calibration", [
-                ("mic_sensitivity_dbv_pa", self.cal.mic_sens_dbv_pa),
-                ("adc_full_scale_vrms_at_0db", self.cal.adc_fs_vrms),
-                ("mpa_peak_from_fs", "amp_fs * adc_full_scale_vrms * sqrt(2) / 10^(adc_gain_db / 20) "
-                                     "/ 10^(mic_sensitivity_dbv_pa / 20) * 1000")]),
+                ("modulation_hz_before_sweep", self.freq_actual), ("dark_reference", self.dark_description())]),
+        ] + tail + [
             ("definitions", [
                 ("amplitude", "sine peak at the modulation frequency as a fraction of the ADC full scale "
                               "(1 = 0 dBFS = 2 Vrms differential at 0 dB gain): the sweep's gain curve"),
-                ("phase", "lag of the microphone signal behind the LED rising edge, as seen at the ADC output; "
-                          "for the physical response subtract the ADC group delay, "
-                          "360 * f * firmware.adc_latency_samples / firmware.fs degrees, and the high-pass "
-                          "filter's lead, atan(firmware.hpf_hz / f) (README, Reading the numbers)")]),
-            ("gui settings", self.config_dict()),
-        ]
+                ("phase", self.PHASE_DEFINITION)]),
+        ] + self.extra_metadata() + [("gui settings", self.config_dict())]
 
     def start_sweep(self, record=None):
         """Run the sweep; with record = (name, path) also record it."""
@@ -1184,7 +1308,8 @@ class MainWindow(QMainWindow):
         self.sweep_freq_backup = self.freq_spin.value()
         self.sweep_result = []
         if record:
-            self.record = pa_record.SweepRecord(record[0], record[1], self.record_metadata(freqs, log), self.cal)
+            name, number, path = record
+            self.record = pa_record.SweepRecord(name, path, self.record_metadata(freqs, log), self.cal, number)
             self.dev.send("status")             # device status at the start, for the header
         settle, nblk = self.sweep_settle.value(), self.sweep_blocks.value()
         steps = []
@@ -1195,11 +1320,11 @@ class MainWindow(QMainWindow):
             steps.append((lambda f=f: self._sweep_store(f), 0))
         self.sweep = Sequence(steps, self._sweep_done, collect=self._sweep_collect)
         self.update_sweep_buttons()
-        self.sweep_label.setText("%s: %d frequencies" % ("recording " + record[0] if record else "running",
-                                                         len(freqs)))
+        self.sweep_label.setText("%s: %d frequencies" % (
+            "recording " + os.path.basename(record[2]) if record else "running", len(freqs)))
         self.tabs.setCurrentIndex(3)
         self.log("sweep %s: %.1f Hz .. %.1f Hz, %d steps" % (
-            "recording to " + record[1] if record else "started", freqs[0], freqs[-1], len(freqs)))
+            "recording to " + record[2] if record else "started", freqs[0], freqs[-1], len(freqs)))
         self.sweep.start()
         return True
 
@@ -1280,37 +1405,51 @@ class MainWindow(QMainWindow):
         if rec is None or rec.finished:
             return
         rec.finish(status)
+        rec.note = self.meas_note.text().strip()
         if self.dev.is_open():
             self.dev.send("status")             # device status at the end, for the header
         QTimer.singleShot(RECORD_WRITE_DELAY_MS, lambda: self.write_record(rec))
 
-    def write_record(self, rec):
+    def save_record(self, rec, what):
+        """Write a record to its numbered path (the next free number if that file appeared meanwhile); when that
+        fails, ask where to save it. Returns the path written or None."""
         if rec.written:
-            return
-        path = rec.path
+            return rec.written
         try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            rec.write(path)
+            os.makedirs(os.path.dirname(rec.path), exist_ok=True)
+            number, path = pa_record.free_path(rec.path)
+            if number is not None:
+                rec.number, rec.path = number, path
+            rec.write()
         except OSError as e:
-            self.log("could not save the record %s: %s" % (path, e), "#c62828")
+            self.log("could not save the record %s: %s" % (rec.path, e), "#c62828")
             path, _ = QFileDialog.getSaveFileName(
-                self, "Could not save %s (%s): save the record elsewhere" % (os.path.basename(path), e),
-                os.path.join(os.path.expanduser("~"), os.path.basename(path)), "Text (*.txt)")
+                self, "Could not save %s (%s): save the record elsewhere" % (os.path.basename(rec.path), e),
+                os.path.join(os.path.expanduser("~"), os.path.basename(rec.path)), "Text (*.txt)")
             try:
                 if path:
                     rec.write(path)
             except OSError as e2:
-                QMessageBox.critical(self, "Record sweep", "Could not save the record:\n%s" % e2)
+                QMessageBox.critical(self, what, "Could not save the record:\n%s" % e2)
         if rec.written:
-            blocks = rec.blocks()
             missing = rec.missing_samples()
-            self.log("sweep recorded (%s): %s, %d frequencies, %d blocks, %.1f MB" % (
-                rec.status, rec.written, len({k for k, _ in blocks}), len(blocks),
-                os.path.getsize(rec.written) / 1e6), "#2e7d32" if rec.status == "complete" else "#ef6c00")
             if missing:
                 self.log("%d block(s) have no raw samples (dropped on the USB link); the file says which"
                          % len(missing), "#ef6c00")
-            self.sweep_label.setText(self.sweep_label.text() + "\nsaved as %s" % os.path.basename(rec.written))
+        return rec.written
+
+    def short_path(self, path):
+        """A record's path relative to the data folder when it is inside it."""
+        rel = os.path.relpath(path, self.data_dir)
+        return path if rel.startswith("..") else rel
+
+    def write_record(self, rec):
+        if self.save_record(rec, "Record sweep"):
+            blocks = rec.blocks()
+            self.log("sweep recorded (%s): %s, %d frequencies, %d blocks, %.1f MB" % (
+                rec.status, rec.written, len({k for k, _ in blocks}), len(blocks),
+                os.path.getsize(rec.written) / 1e6), "#2e7d32" if rec.status == "complete" else "#ef6c00")
+            self.sweep_label.setText(self.sweep_label.text() + "\nsaved as %s" % self.short_path(rec.written))
             self.statusBar().showMessage("Sweep recorded: %s" % rec.written, 15000)
         if self.record is rec:
             self.record = None
@@ -1330,6 +1469,163 @@ class MainWindow(QMainWindow):
                 w.writerow(["%.4f" % f, "%.6g" % a, "%.2f" % pa_limits.dbfs(a), "%.2f" % p,
                             self.gain_spin.value()])
         self.log("sweep exported to " + path)
+
+    # -------------------------------------------------------- measurement ----
+    def measuring(self):
+        """True from Run until the measurement's file is written."""
+        return getattr(self, "meas", None) is not None
+
+    def meas_plan(self):
+        """(frame length s, bin width Hz, duration s, estimated file size MB) of the Measurement settings."""
+        nb, nf = self.meas_blocks.value(), self.meas_frames.value()
+        frame_s = nb * pa_limits.BLOCK / pa_limits.FS
+        dur = (nf + 1) * frame_s / 2                    # frames overlap by half
+        blocks = math.ceil(dur * pa_limits.FS / pa_limits.BLOCK) + 1
+        size_mb = blocks * pa_limits.BLOCK * 6.2e-6 + (nb * pa_limits.BLOCK / 2) * 16e-6
+        return frame_s, 1.0 / frame_s, dur, size_mb
+
+    def update_meas_info(self, *_):
+        frame_s, bin_hz, dur, size_mb = self.meas_plan()
+        self.meas_info.setText("%g s frames, %g Hz bins; takes %s, about %s" % (
+            frame_s, bin_hz, fmt_duration(dur), ("%.0f MB" % size_mb) if size_mb >= 10 else ("%.1f MB" % size_mb)))
+
+    def run_locked_widgets(self):
+        """Controls that would change the signal or stop the stream: greyed out while a measurement runs.
+        LIGHT OFF stays active (and ends the measurement)."""
+        return [self.freq_spin, self.btn_light, self.gain_spin, self.btn_autorange, self.meas_name,
+                self.meas_blocks, self.meas_frames, self.btn_selftest, self.btn_update_fw, self.btn_load_cfg]
+
+    def set_run_lock(self, locked):
+        for w in self.run_locked_widgets():
+            w.setEnabled(not locked)
+
+    def toggle_measurement(self):
+        if self.measuring():
+            if not self.meas.finished:
+                self.finish_measurement("aborted by user")
+            return
+        self.start_measurement()
+
+    def start_measurement(self):
+        if self.sweep or self.record is not None:
+            return False
+        if not self.dev.is_open() or not self.fw:
+            QMessageBox.warning(self, "Measurement", "Connect to the device first.")
+            return False
+        name = pa_record.clean_name(self.meas_name.text())
+        if not name:
+            QMessageBox.warning(self, "Measurement", "Type a name for the measurement.")
+            self.meas_name.setFocus()
+            return False
+        frame_s, bin_hz, dur, size_mb = self.meas_plan()
+        if size_mb > RECORD_WARN_MB:
+            ans = QMessageBox.question(self, "Measurement",
+                                       "%d frames of %g s: the file will be about %.0f MB of text (raw samples "
+                                       "included) and the measurement takes %s.\n\nRun anyway?" % (
+                                           self.meas_frames.value(), frame_s, size_mb, fmt_duration(dur)))
+            if ans != QMessageBox.StandardButton.Yes:
+                return False
+        number, path = pa_record.numbered_path(self.data_dir, name)
+        expect = {"light": self.light_on, "freq": self.freq_actual, "gain": self.gain_spin.value()}
+        self.meas = pa_record.FftRecord(name, path, self.measurement_metadata(), self.cal,
+                                        self.meas_blocks.value(), self.meas_frames.value(), number, expect)
+        self.dev.send("status")                 # device status at the start, for the header
+        self.spec_hold = self.meas
+        self.btn_fft_live.setVisible(False)
+        self.set_run_lock(True)
+        self.btn_meas.setText("Abort")
+        self.update_sweep_buttons()
+        self.meas_bar.setValue(0)
+        self.meas_bar.setFormat("waiting for the first block")
+        self.meas_label.setText("measuring %s, light %s" % (os.path.basename(path), "on" if self.light_on else "off"))
+        self.tabs.setCurrentIndex(0)
+        self.redraw_spectrum()
+        self.log("measurement %s: %d frames of %g s, %s, light %s" % (
+            path, self.meas_frames.value(), frame_s, fmt_duration(dur), "on" if self.light_on else "off"))
+        return True
+
+    def measurement_metadata(self):
+        """Header sections of an FFT measurement: everything known about the device and the settings."""
+        head, tail = self.common_metadata()
+        return head + [
+            ("measurement", [
+                ("adc_gain_db", self.gain_spin.value()), ("modulation_on", self.light_on),
+                ("modulation_hz", self.freq_actual), ("modulation_hz_requested", self.freq_spin.value()),
+                ("p_bclk", self.p_bclk), ("block_s", pa_limits.BLOCK / pa_limits.FS),
+                ("dark_reference", self.dark_description())]),
+        ] + tail + [
+            ("definitions", [
+                ("amplitude", "sine peak as a fraction of the ADC full scale (1 = 0 dBFS = 2 Vrms differential at "
+                              "0 dB gain)"),
+                ("lockin", "vector (complex) mean of the firmware's lock-in values of all blocks in [blocks], "
+                           "standard error from their scatter"),
+                ("phase", self.PHASE_DEFINITION)]),
+        ] + self.extra_metadata() + [("gui settings", self.config_dict())]
+
+    def feed_measurement(self, samples, meta):
+        rec = self.meas
+        done = rec.add_burst(samples, meta)
+        if rec.finished:
+            return
+        frac, left = rec.progress()
+        self.meas_bar.setValue(int(round(1000 * frac)))
+        if rec.first_seq is not None:
+            self.meas_bar.setFormat("frame %d of %d, %s left" % (rec.frames_done, rec.frames_planned,
+                                                                  fmt_duration(left)))
+        if rec.frames_done and self.spec_hold is rec:
+            self.redraw_spectrum()
+        if done:
+            self.finish_measurement("complete")
+
+    def finish_measurement(self, status):
+        """End the measurement; save it a moment later, when the last block's raw samples have arrived."""
+        rec = self.meas
+        if rec is None or rec.finished:
+            return
+        rec.finish(status)
+        rec.note = self.meas_note.text().strip()
+        if self.dev.is_open():
+            self.dev.send("status")             # device status at the end, for the header
+        self.btn_meas.setText("Saving...")
+        self.update_sweep_buttons()
+        if status != "complete":
+            self.log("measurement %s" % status, "#ef6c00")
+        QTimer.singleShot(RECORD_WRITE_DELAY_MS, lambda: self.write_measurement(rec))
+
+    def write_measurement(self, rec):
+        if self.save_record(rec, "Measurement"):
+            res = dict(rec.analyse())
+            ok = rec.status == "complete"
+            summary = "%d of %d frames" % (rec.frames_done, rec.frames_planned)
+            if res.get("peak_dbfs") is not None:
+                summary += ", %.1f dBFS at %.1f Hz, SNR %.1f dB" % (res["peak_dbfs"], res["f_mod_hz"],
+                                                                     res["snr_db"] or 0.0)
+            self.meas_label.setText("saved %s%s: %s" % (self.short_path(rec.written),
+                                                         "" if ok else " (%s)" % rec.status, summary))
+            self.meas_label.setStyleSheet("" if ok else "color:#ef6c00")
+            self.log("measurement saved (%s): %s, %s, %.1f MB" % (
+                rec.status, rec.written, summary, os.path.getsize(rec.written) / 1e6),
+                "#2e7d32" if ok else "#ef6c00")
+            self.statusBar().showMessage("Measurement saved: %s" % rec.written, 15000)
+            self.meas_bar.setValue(1000 if ok else self.meas_bar.value())
+            self.meas_bar.setFormat("done" if ok else "aborted")
+        else:
+            self.meas_label.setText("not saved (%s)" % rec.status)
+            self.meas_bar.setFormat("not saved")
+        if self.meas is rec:
+            self.meas = None
+        self.set_run_lock(False)
+        self.btn_meas.setText("Run")
+        self.update_sweep_buttons()
+        if self.spec_hold is rec:
+            self.btn_fft_live.setVisible(True)
+            self.redraw_spectrum()
+
+    def kill_light(self):
+        """The red LIGHT OFF button: ends a running measurement, then switches the light off."""
+        if self.measuring() and not self.meas.finished:
+            self.finish_measurement("aborted: LIGHT OFF pressed")
+        self.set_light(False)
 
     # -------------------------------------------------------------- self-test -
     def update_firmware(self):
@@ -1482,6 +1778,8 @@ class MainWindow(QMainWindow):
             "sweep_from": self.sweep_from.value(), "sweep_to": self.sweep_to.value(),
             "sweep_points": self.sweep_points.value(), "sweep_log": self.chk_sweep_log.isChecked(),
             "sweep_settle": self.sweep_settle.value(), "sweep_blocks": self.sweep_blocks.value(),
+            "meas_name": self.meas_name.text(), "meas_blocks": self.meas_blocks.value(),
+            "meas_frames": self.meas_frames.value(),
         }
 
     def apply_config(self, c):
@@ -1504,6 +1802,9 @@ class MainWindow(QMainWindow):
         self.chk_sweep_log.setChecked(c.get("sweep_log", True))
         self.sweep_settle.setValue(c.get("sweep_settle", 3))
         self.sweep_blocks.setValue(c.get("sweep_blocks", 10))
+        self.meas_name.setText(c.get("meas_name", ""))
+        self.meas_blocks.setValue(c.get("meas_blocks", 10))
+        self.meas_frames.setValue(c.get("meas_frames", 25))
 
     def save_config_dialog(self):
         path, _ = QFileDialog.getSaveFileName(self, "Save config", "pa_config.json", "JSON (*.json)")
@@ -1540,6 +1841,12 @@ class MainWindow(QMainWindow):
                 self.sweep = None
             rec.finish("aborted: window closed")
             self.write_record(rec)
+        meas = self.meas
+        if meas is not None:
+            if not meas.finished:
+                meas.finish("aborted: window closed")
+                meas.note = self.meas_note.text().strip()
+            self.write_measurement(meas)
         try:
             self.set_light(False)
             time.sleep(0.1)

@@ -98,23 +98,43 @@ to learn the GUI or to try a recorded sweep.
    modulation period (phase 0 = LED rising edge).
 5. The red **LIGHT OFF** button stops the modulation at any time, as does
    closing the GUI or unplugging the USB cable.
-6. **Sweep** tab, **Frequency sweep (find cell resonance)**: from/to
+6. **Measurement (recorded FFT)**: type a **Name**, choose the **FFT
+   length** (blocks of 100 ms per frame: 10 blocks = 1 s frames = 1 Hz
+   bins) and the number of **Averages** (frames, Hann window, 50 % overlap,
+   power-averaged), and press **Run**. The line below the settings says how
+   long the measurement takes and how large the file gets; 25 frames of
+   1 s take 13 s. The progress bar counts the frames, the **FFT** tab shows
+   the spectrum as it builds up and keeps it when the measurement ends
+   (**Back to live** returns to the live spectrum). The measurement runs at
+   the settings shown, with the light as it is: for a light-off reference,
+   run a second measurement with the modulation off. Frequency, gain and
+   the modulation button are locked while it runs; **Abort** and **LIGHT
+   OFF** end it early, and what was measured is saved with an `aborted`
+   status. **Note** (optional) goes into the file's header. Everything is
+   saved in one file, `photoacoustic-data/<YYMMDD>/<NNN>_<name>.txt` (see
+   "Recorded measurements" below).
+7. **Sweep** tab, **Frequency sweep (find cell resonance)**: from/to
    frequency, number of points, log spacing, settle and average blocks,
-   **Run sweep**, **Export sweep CSV**. **Record sweep...** asks for a name,
-   runs the sweep and saves everything in one file, `<name>.txt`, in the
-   data folder (see "Recorded sweeps" below). Switch **Modulation ON**
-   first; otherwise the GUI asks whether you mean a dark sweep. At each
-   frequency the sweep waits until the board reports the new frequency,
-   lets the cell settle for the given number of blocks and then averages.
-7. **Data and logging**: the data folder is `photoacoustic-data`, created
-   where the GUI is started: next to `PhotoacousticDetector.exe`, or in the
-   current folder when run from source (in Documents when that folder is
-   read-only). **Open** shows it. **Start logging** writes one CSV row per
+   **Run sweep**, **Export sweep CSV**. **Record sweep...** asks for a name
+   (it offers the Measurement name), runs the sweep and saves everything in
+   one file in the same numbering as the measurements. Switch **Modulation
+   ON** first; otherwise the GUI asks whether you mean a dark sweep. At
+   each frequency the sweep waits until the board reports the new
+   frequency, lets the cell settle for the given number of blocks and then
+   averages.
+8. **Data and logging**: the data folder is `photoacoustic-data`, created
+   where the GUI is started: next to `PhotoacousticDetector.exe`, next to
+   `run_gui.bat` when started with it, or in the current folder when run
+   from source (in Documents when that folder is read-only). It holds one
+   folder per day (`261217`), and in it the measurements and recorded
+   sweeps numbered `001_`, `002_`, ... in the order they were taken.
+   **Open** shows the data folder. **Start logging** writes one CSV row per
    block with the full settings context. **Save config** / **Load config**
    keep the GUI settings.
-8. Units: dBFS (sine peak relative to the ADC full scale) or mPa, using the
+9. **Display**: the running average of the Lock-in tab, the units, dBFS
+   (sine peak relative to the ADC full scale) or mPa using the
    **Calibration** fields (microphone -38 dBV/Pa, ADC 2 Vrms full scale at
-   0 dB gain).
+   0 dB gain), and the dark reference.
 
 ### 5. Command line instead of the GUI
 
@@ -147,22 +167,34 @@ odd harmonics, phase spread between light cycles), the spectra, and a
   -112 dBFS at 3.3 kHz, 28 to 35 dB above the noise in 0.2 Hz bins, phase
   repeatable within 0.6 to 2.7 degrees over three light cycles.
 
-## Recorded sweeps
+## Recorded measurements
 
-**Record sweep...** saves one tab-separated text file,
-`photoacoustic-data/<name>.txt`:
+**Run** (Measurement) and **Record sweep...** each save one tab-separated
+text file, `photoacoustic-data/<YYMMDD>/<NNN>_<name>.txt`. NNN is one more
+than the highest number that starts a file name in that day's folder, so
+the same name can be used again; the day is the day the measurement
+started. The header carries the settings, so the name does not need them.
 
 | Part | Content |
 |---|---|
-| `# key: value` header | the record (start, end, `status: complete` or `aborted: <why>`, counts, the maximum), software, device (port and every field the firmware reports about itself), sweep and measurement settings, calibration, definitions, the device status at the start and at the end, all GUI settings, and the meaning of every column |
-| `[analysed]` | one row per frequency: amplitude of the vector average (fraction of full scale, dBFS, dB relative to the sweep's maximum, mPa peak) and its phase, their standard errors, gain, light, overloads |
-| `[blocks]` | every 100 ms block that went into the average: the firmware's lock-in values, level and flags, and the lock-in reference phase of its first sample |
+| `# key: value` header | the record (name, number, note, start, end, `status: complete` or `aborted: <why>`, counts), the result (measurement: peak at f_mod, noise floor next to it, SNR, harmonics, lock-in amplitude and phase with their standard errors; sweep: the maximum), the FFT or sweep settings, software, device (port and every field the firmware reports about itself), measurement settings, calibration, definitions, the device status at the start and at the end, all GUI settings, and the meaning of every column |
+| `[spectrum]` | measurement: the averaged spectrum, one row per FFT bin, `freq_hz` and `amp_dbfs` (sine peak relative to full scale) |
+| `[analysed]` | sweep: one row per frequency, amplitude of the vector average (fraction of full scale, dBFS, dB relative to the sweep's maximum, mPa peak) and its phase, their standard errors, gain, light, overloads |
+| `[blocks]` | every 100 ms block: the firmware's lock-in values, level and flags, and the lock-in reference phase of its first sample; for a measurement, whether the block is in an averaged frame |
 | `[samples]` | the raw microphone samples of each of those blocks, 4800 int16 values per row (divide by 32768 for a fraction of full scale) |
 
-The default sweep (50 frequencies x 10 blocks) gives about 7 MB. The blocks
-seen while a frequency settles are not in the file. If the window is closed
-or the cable pulled during a recorded sweep, what was measured is saved with
-an `aborted` status; a block whose raw samples were lost on the USB link is
+A measurement starts at the second block measured at the settings shown
+when **Run** was pressed (the block before may straddle a setting changed
+just before), and stops with an `aborted` status if the light, the
+frequency or the gain changes, or the modulator restarts. Frames never
+straddle a gap in the sample stream: if a block's samples are lost on the
+USB link, the frame being collected is dropped and the measurement runs on
+until it has all its frames; the header counts such gaps. A measurement of
+25 frames of 1 s is about 4 MB, the default sweep (50 frequencies x 10
+blocks) about 7 MB. The blocks seen while a sweep frequency settles are
+not in the file. If the window is closed or the cable pulled during a
+measurement or a recorded sweep, what was measured is saved with an
+`aborted` status; a block whose raw samples were lost on the USB link is
 marked in `[blocks]` and counted in the header.
 
 A spreadsheet opens the tables after you delete the other sections. In
@@ -171,10 +203,16 @@ Python:
 ```
 import sys; sys.path.insert(0, "pc-gui")
 import pa_record
-r = pa_record.read_record("photoacoustic-data/leaf A.txt")
-f, amp, ph = r["analysed"]["f_hz"], r["analysed"]["amp_fs"], r["analysed"]["phase_deg"]
+r = pa_record.read_record("photoacoustic-data/261217/001_leaf A.txt")
+f, db = r["spectrum"]["freq_hz"], r["spectrum"]["amp_dbfs"]      # a measurement
+print(r["meta"]["result.peak_dbfs"], r["meta"]["result.snr_db"])
+r = pa_record.read_record("photoacoustic-data/261217/002_leaf A sweep.txt")
+f, amp, ph = r["analysed"]["f_hz"], r["analysed"]["amp_fs"], r["analysed"]["phase_deg"]   # a sweep
 x = r["samples"][r["blocks"]["seq"][0]] / 32768      # raw samples of the first block
 ```
+
+`pc-gui/test_measurement.py` and `pc-gui/test_record.py` check both kinds
+against the simulated detector (`py pa_gui.py --sim`), no hardware needed.
 
 ## Updating the firmware
 

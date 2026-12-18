@@ -7,9 +7,10 @@ Runs the real GUI off-screen in a temporary folder with pa_sim's detector, 10x f
 connects, switches the modulation on and presses "Record sweep..." (the test answers the dialogs), then checks
 the file: the header, the analysed amplitude and phase against the simulated cell and against the GUI's own
 sweep plot, every averaged block and its raw samples (the lock-in recomputed from the samples matches the
-block), and that the settling blocks are left out. Then: an aborted record, a dark record with an existing
-name refused once, a record cut short by closing the window, a record with a block whose samples were lost,
-and the file-name rules. Prints PASS/FAIL per check; exit code 0 when everything passes.
+block), and that the settling blocks are left out. Then: an aborted record, a dark record under a name used
+before (it gets the next number), a record cut short by closing the window, a record with a block whose
+samples were lost, and the file-name rules. Records are saved as photoacoustic-data/<YYMMDD>/<NNN>_<name>.txt.
+Prints PASS/FAIL per check; exit code 0 when everything passes.
 """
 import base64
 import math
@@ -128,14 +129,16 @@ plan = win.sweep_plan()[0]
 names.append("  my sweep: test/1 .txt ")
 t0 = time.time()
 check(record_and_wait(win, 90), "record 1 ran and was written (%.1f s)" % (time.time() - t0))
-path = os.path.join(win.data_dir, "my sweep_ test_1.txt")
+day = pa_record.day_folder(win.data_dir)
+path = os.path.join(day, "001_my sweep_ test_1.txt")
 if check(os.path.isfile(path), "record 1 saved as %s" % os.path.basename(path)):
     r = pa_record.read_record(path)
     m, an, bl, sa = r["meta"], r["analysed"], r["blocks"], r["samples"]
     nst = len(plan)
     check(m.get("record.format") == pa_record.FORMAT, "header: format")
     check(m.get("record.status") == "complete", "header: status complete")
-    check(m.get("record.name") == "my sweep_ test_1", "header: name")
+    check(m.get("record.name") == "my sweep_ test_1" and m.get("record.number") == "1"
+          and m.get("record.file") == "001_my sweep_ test_1.txt", "header: name, number, file")
     check(m.get("software.gui") == "pa_gui %s" % pa_gui.GUI_VERSION, "header: GUI version")
     check(m.get("device.firmware.version") == pa_sim.FW_VERSION and m.get("device.port") == pa_sim.PORT,
           "header: firmware id and port")
@@ -222,7 +225,7 @@ win.btn_record.click()
 pump(lambda: win.record is not None and len(win.record.steps) >= 4, 30)
 win.toggle_sweep()                              # "Abort sweep"
 check(pump(lambda: win.record is None, 5), "aborted record written")
-p2 = os.path.join(win.data_dir, "aborted run.txt")
+p2 = os.path.join(day, "002_aborted run.txt")
 if check(os.path.isfile(p2), "aborted record saved"):
     r2 = pa_record.read_record(p2)
     check(r2["meta"].get("record.status") == "aborted: aborted by user", "aborted record: status says why")
@@ -231,29 +234,27 @@ if check(os.path.isfile(p2), "aborted record saved"):
           "aborted record: %d steps, %d blocks, all with samples" % (len(r2["analysed"]["step"]), nb))
 check(win.btn_record.isEnabled() and win.btn_sweep.text() == "Run sweep", "buttons back to idle")
 
-# ---- 3: dark record; an existing name is refused once, then another name
+# ---- 3: dark record under a name used before: the next number, nothing overwritten
 win.set_light(False)
 pump(lambda: not win.light_on, 3)
 win.sweep_points.setValue(3)
 asked.clear()
-refuse.append("already exists")
-names += ["my sweep_ test_1", "dark sweep"]
+names.append("my sweep_ test_1")
 check(record_and_wait(win, 30), "dark record ran")
-check(any("modulation is OFF" in q for q in asked) and any("already exists" in q for q in asked),
-      "asked about the light being off and about the existing file")
-p3 = os.path.join(win.data_dir, "dark sweep.txt")
-if check(os.path.isfile(p3), "dark record saved under the second name"):
+check(any("modulation is OFF" in q for q in asked), "asked about the light being off")
+p3 = os.path.join(day, "003_my sweep_ test_1.txt")
+if check(os.path.isfile(p3), "dark record saved as 003 under the name of 001"):
     r3 = pa_record.read_record(p3)
     check(np.all(r3["analysed"]["light"] == 0) and r3["analysed"]["amp_fs"].max() < 1e-5,
           "dark record: light off in every block, amplitude at the noise level")
-check(pa_record.read_record(path)["meta"].get("record.status") == "complete", "the refused name was not overwritten")
+check(pa_record.read_record(path)["meta"].get("record.status") == "complete", "record 001 was not overwritten")
 
 # ---- 4: Cancel in the name dialog records nothing
 names.append(None)
-before = set(os.listdir(win.data_dir))
+before = set(os.listdir(day))
 win.btn_record.click()
 app.processEvents()
-check(win.sweep is None and win.record is None and set(os.listdir(win.data_dir)) == before, "Cancel records nothing")
+check(win.sweep is None and win.record is None and set(os.listdir(day)) == before, "Cancel records nothing")
 
 # ---- 5: closing the window while recording saves what there is
 win.set_light(True)
@@ -263,7 +264,7 @@ names.append("closed early")
 win.btn_record.click()
 pump(lambda: win.record is not None and len(win.record.steps) >= 2, 20)
 win.close()
-p5 = os.path.join(win.data_dir, "closed early.txt")
+p5 = os.path.join(day, "004_closed early.txt")
 if check(os.path.isfile(p5), "record saved when the window closed"):
     check(pa_record.read_record(p5)["meta"].get("record.status") == "aborted: window closed",
           "closed record: status says why")
