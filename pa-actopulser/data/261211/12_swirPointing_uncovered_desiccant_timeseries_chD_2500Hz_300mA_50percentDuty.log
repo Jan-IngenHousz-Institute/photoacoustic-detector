@@ -1,0 +1,506 @@
+# run 1 start 10:54:50
+  modulation on, 9 s
+    1f   2499.6 Hz      253.0 nV  +-  48.6   lag    99.3 deg
+    2f   4999.2 Hz       21.4 nV  +-  10.5   lag   110.1 deg
+    3f   7498.8 Hz      215.1 nV  +-  12.6   lag   -61.0 deg
+    4f   9998.4 Hz        5.7 nV  +-   7.8   lag   -90.3 deg
+    5f  12498.0 Hz      345.4 nV  +-  13.4   lag   158.3 deg
+    6f  14997.6 Hz       28.1 nV  +-   9.9   lag     9.5 deg
+    7f  17497.2 Hz      136.8 nV  +-  14.1   lag   155.8 deg
+    8f  19996.7 Hz       36.7 nV  +-  17.8   lag  -176.5 deg
+    9f  22496.3 Hz       74.0 nV  +-  38.0   lag  -125.6 deg
+# run 2 start 10:55:05
+  modulation on, 10 s
+    1f   2499.6 Hz      221.3 nV  +-  62.3   lag   131.7 deg
+    2f   4999.2 Hz       18.8 nV  +-  11.7   lag   127.7 deg
+    3f   7498.8 Hz      200.0 nV  +-  10.5   lag   -62.5 deg
+    4f   9998.4 Hz       13.1 nV  +-  10.5   lag     3.5 deg
+    5f  12498.0 Hz      364.6 nV  +-  12.4   lag   158.2 deg
+    6f  14997.6 Hz       10.8 nV  +-  13.8   lag   -75.1 deg
+    7f  17497.2 Hz      106.8 nV  +-  14.9   lag   157.7 deg
+    8f  19996.7 Hz       40.7 nV  +-  16.0   lag  -172.5 deg
+    9f  22496.3 Hz        9.3 nV  +-  35.7   lag   -97.3 deg
+# run 3 start 10:55:20
+  modulation on, 10 s
+    1f   2499.6 Hz      234.9 nV  +-  44.1   lag   124.4 deg
+    2f   4999.2 Hz       11.0 nV  +-  11.1   lag   127.6 deg
+    3f   7498.8 Hz      205.9 nV  +-  13.1   lag   -64.1 deg
+    4f   9998.4 Hz       17.9 nV  +-  11.0   lag   155.0 deg
+    5f  12498.0 Hz      342.3 nV  +-  12.7   lag   154.7 deg
+    6f  14997.6 Hz       11.9 nV  +-  16.1   lag    29.0 deg
+    7f  17497.2 Hz      134.5 nV  +-  19.4   lag   149.6 deg
+    8f  19996.7 Hz       38.6 nV  +-  16.0   lag  -150.6 deg
+    9f  22496.3 Hz       37.4 nV  +-  38.7   lag  -100.9 deg
+# run 4 start 10:55:36
+  modulation on, 10 s
+    1f   2499.6 Hz      207.6 nV  +-  55.6   lag   120.7 deg
+    2f   4999.2 Hz       20.1 nV  +-  10.7   lag   105.8 deg
+    3f   7498.8 Hz      205.6 nV  +-   8.9   lag   -63.9 deg
+    4f   9998.4 Hz       10.3 nV  +-  10.4   lag   176.0 deg
+    5f  12498.0 Hz      348.5 nV  +-  17.9   lag   155.0 deg
+    6f  14997.6 Hz        4.4 nV  +-  13.9   lag   162.5 deg
+    7f  17497.2 Hz      143.0 nV  +-  13.2   lag   148.3 deg
+    8f  19996.7 Hz       44.6 nV  +-  12.6   lag  -179.0 deg
+    9f  22496.3 Hz        4.7 nV  +-  28.8   lag    30.0 deg
+# run 5 start 10:55:51
+  modulation on, 10 s
+    1f   2499.6 Hz      200.3 nV  +-  54.5   lag   112.2 deg
+    2f   4999.2 Hz       12.1 nV  +-  11.7   lag    41.3 deg
+    3f   7498.8 Hz      191.1 nV  +-  10.6   lag   -63.6 deg
+    4f   9998.4 Hz        8.6 nV  +-   9.8   lag    45.8 deg
+    5f  12498.0 Hz      347.3 nV  +-  13.8   lag   153.4 deg
+    6f  14997.6 Hz       12.2 nV  +-  11.1   lag    88.4 deg
+    7f  17497.2 Hz      123.5 nV  +-  13.8   lag   152.6 deg
+    8f  19996.7 Hz       68.7 nV  +-  11.8   lag  -154.3 deg
+    9f  22496.3 Hz       24.7 nV  +-  36.5   lag    10.0 deg
+# run 6 start 10:56:06
+  modulation on, 9 s
+    1f   2499.6 Hz      204.1 nV  +-  56.3   lag   126.9 deg
+    2f   4999.2 Hz        2.0 nV  +-   9.6   lag   101.9 deg
+    3f   7498.8 Hz      190.8 nV  +-  11.5   lag   -59.5 deg
+    4f   9998.4 Hz       24.5 nV  +-   8.7   lag   153.5 deg
+    5f  12498.0 Hz      343.8 nV  +-  12.1   lag   152.3 deg
+    6f  14997.6 Hz        6.7 nV  +-  11.8   lag   -92.0 deg
+    7f  17497.2 Hz      150.9 nV  +-  13.9   lag   139.5 deg
+    8f  19996.7 Hz       58.8 nV  +-  20.9   lag  -150.2 deg
+    9f  22496.3 Hz       21.9 nV  +-  41.9   lag   -24.3 deg
+# run 7 start 10:56:21
+  modulation on, 10 s
+    1f   2499.6 Hz      242.0 nV  +-  41.9   lag   121.5 deg
+    2f   4999.2 Hz        3.8 nV  +-  10.4   lag   155.3 deg
+    3f   7498.8 Hz      201.7 nV  +-   9.5   lag   -62.9 deg
+    4f   9998.4 Hz       11.0 nV  +-  10.5   lag   147.1 deg
+    5f  12498.0 Hz      360.5 nV  +-  12.3   lag   154.3 deg
+    6f  14997.6 Hz       14.1 nV  +-  16.8   lag   -27.6 deg
+    7f  17497.2 Hz      134.1 nV  +-  11.9   lag   136.4 deg
+    8f  19996.7 Hz       56.9 nV  +-  13.6   lag  -149.3 deg
+    9f  22496.3 Hz       55.5 nV  +-  31.4   lag    11.3 deg
+# run 8 start 10:56:36
+  modulation on, 9 s
+    1f   2499.6 Hz      239.4 nV  +-  54.7   lag   120.6 deg
+    2f   4999.2 Hz       19.9 nV  +-  16.3   lag    62.1 deg
+    3f   7498.8 Hz      180.1 nV  +-  11.7   lag   -59.6 deg
+    4f   9998.4 Hz       20.3 nV  +-  13.6   lag   153.6 deg
+    5f  12498.0 Hz      369.2 nV  +-  13.8   lag   152.4 deg
+    6f  14997.6 Hz       12.8 nV  +-  10.2   lag    -7.4 deg
+    7f  17497.2 Hz      150.1 nV  +-  16.8   lag   138.4 deg
+    8f  19996.7 Hz       50.5 nV  +-  18.4   lag  -145.1 deg
+    9f  22496.3 Hz       69.2 nV  +-  34.9   lag   -16.2 deg
+# run 9 start 10:56:52
+  modulation on, 10 s
+    1f   2499.6 Hz      212.9 nV  +-  38.4   lag   129.1 deg
+    2f   4999.2 Hz       20.3 nV  +-  11.0   lag   112.8 deg
+    3f   7498.8 Hz      180.6 nV  +-  11.2   lag   -66.8 deg
+    4f   9998.4 Hz        5.6 nV  +-   9.3   lag   130.4 deg
+    5f  12498.0 Hz      342.2 nV  +-  12.6   lag   152.5 deg
+    6f  14997.6 Hz       27.1 nV  +-   8.8   lag     9.2 deg
+    7f  17497.2 Hz      139.9 nV  +-  12.6   lag   138.2 deg
+    8f  19996.7 Hz       59.8 nV  +-  15.7   lag  -148.5 deg
+    9f  22496.3 Hz       68.0 nV  +-  33.9   lag   -37.4 deg
+# run 10 start 10:57:07
+  modulation on, 10 s
+    1f   2499.6 Hz      215.0 nV  +-  42.6   lag   123.8 deg
+    2f   4999.2 Hz        6.0 nV  +-  12.1   lag    61.1 deg
+    3f   7498.8 Hz      180.0 nV  +-   9.7   lag   -64.6 deg
+    4f   9998.4 Hz        9.4 nV  +-  13.6   lag   144.1 deg
+    5f  12498.0 Hz      346.1 nV  +-  11.9   lag   152.3 deg
+    6f  14997.6 Hz        1.3 nV  +-  12.1   lag   155.5 deg
+    7f  17497.2 Hz      148.3 nV  +-   9.1   lag   136.5 deg
+    8f  19996.7 Hz       49.6 nV  +-  11.2   lag  -158.0 deg
+    9f  22496.3 Hz       51.0 nV  +-  39.2   lag   -27.4 deg
+# run 11 start 10:57:22
+  modulation on, 9 s
+    1f   2499.6 Hz      164.7 nV  +-  48.1   lag   136.8 deg
+    2f   4999.2 Hz       26.5 nV  +-  14.0   lag   114.8 deg
+    3f   7498.8 Hz      174.4 nV  +-  18.3   lag   -66.7 deg
+    4f   9998.4 Hz        8.0 nV  +-  11.6   lag  -113.0 deg
+    5f  12498.0 Hz      332.4 nV  +-  13.2   lag   150.2 deg
+    6f  14997.6 Hz       17.7 nV  +-  14.4   lag    25.6 deg
+    7f  17497.2 Hz      150.7 nV  +-  17.9   lag   138.9 deg
+    8f  19996.7 Hz       64.7 nV  +-  11.2   lag  -167.0 deg
+    9f  22496.3 Hz       79.7 nV  +-  20.9   lag   -14.4 deg
+# run 12 start 10:57:37
+  modulation on, 10 s
+    1f   2499.6 Hz      233.9 nV  +-  34.7   lag   137.2 deg
+    2f   4999.2 Hz       14.2 nV  +-  12.4   lag   158.2 deg
+    3f   7498.8 Hz      170.4 nV  +-   9.9   lag   -68.7 deg
+    4f   9998.4 Hz        9.0 nV  +-  14.1   lag   123.0 deg
+    5f  12498.0 Hz      327.2 nV  +-  17.3   lag   149.8 deg
+    6f  14997.6 Hz       21.1 nV  +-   7.6   lag   -41.6 deg
+    7f  17497.2 Hz      149.4 nV  +-  16.0   lag   134.5 deg
+    8f  19996.7 Hz       35.6 nV  +-  12.4   lag  -148.3 deg
+    9f  22496.3 Hz       55.4 nV  +-  27.4   lag   -35.3 deg
+# run 13 start 10:57:52
+  modulation on, 9 s
+    1f   2499.6 Hz      230.5 nV  +-  43.0   lag   112.9 deg
+    2f   4999.2 Hz       10.0 nV  +-  14.7   lag    11.6 deg
+    3f   7498.8 Hz      175.0 nV  +-  10.5   lag   -68.5 deg
+    4f   9998.4 Hz       15.1 nV  +-  11.0   lag    99.0 deg
+    5f  12498.0 Hz      315.0 nV  +-  14.6   lag   149.0 deg
+    6f  14997.6 Hz       33.6 nV  +-  12.4   lag   -10.5 deg
+    7f  17497.2 Hz      156.6 nV  +-  12.4   lag   132.0 deg
+    8f  19996.7 Hz       57.5 nV  +-  19.0   lag  -151.1 deg
+    9f  22496.3 Hz       82.1 nV  +-  25.3   lag   -24.7 deg
+# run 14 start 10:58:07
+  modulation on, 10 s
+    1f   2499.6 Hz      197.9 nV  +-  42.2   lag   129.1 deg
+    2f   4999.2 Hz       16.2 nV  +-  11.0   lag    59.9 deg
+    3f   7498.8 Hz      178.0 nV  +-  11.6   lag   -73.3 deg
+    4f   9998.4 Hz        4.5 nV  +-  13.9   lag   134.3 deg
+    5f  12498.0 Hz      326.3 nV  +-  13.3   lag   148.0 deg
+    6f  14997.6 Hz        9.7 nV  +-   9.5   lag   -21.5 deg
+    7f  17497.2 Hz      152.2 nV  +-  13.9   lag   127.8 deg
+    8f  19996.7 Hz       61.9 nV  +-  12.9   lag  -155.8 deg
+    9f  22496.3 Hz       78.6 nV  +-  36.0   lag   -19.5 deg
+# run 15 start 10:59:02
+  modulation on, 10 s
+    1f   2499.6 Hz      226.5 nV  +-  44.5   lag   135.3 deg
+    2f   4999.2 Hz       16.6 nV  +-  14.5   lag    41.4 deg
+    3f   7498.8 Hz      174.9 nV  +-  15.7   lag   -70.8 deg
+    4f   9998.4 Hz        5.6 nV  +-  10.4   lag    -7.1 deg
+    5f  12498.0 Hz      321.0 nV  +-  15.4   lag   150.7 deg
+    6f  14997.6 Hz        5.2 nV  +-   7.3   lag    45.9 deg
+    7f  17497.2 Hz      133.2 nV  +-  14.5   lag   129.9 deg
+    8f  19996.7 Hz       78.2 nV  +-  29.7   lag  -170.0 deg
+    9f  22496.3 Hz      115.2 nV  +-  34.0   lag     6.5 deg
+# run 16 start 10:59:17
+  modulation on, 10 s
+    1f   2499.6 Hz      203.6 nV  +-  29.0   lag   140.0 deg
+    2f   4999.2 Hz        9.6 nV  +-  11.9   lag   138.6 deg
+    3f   7498.8 Hz      168.0 nV  +-  12.1   lag   -68.8 deg
+    4f   9998.4 Hz        8.5 nV  +-  10.3   lag   -25.8 deg
+    5f  12498.0 Hz      315.6 nV  +-  16.0   lag   148.4 deg
+    6f  14997.6 Hz        5.1 nV  +-  10.4   lag    -0.7 deg
+    7f  17497.2 Hz      152.5 nV  +-  14.1   lag   131.0 deg
+    8f  19996.7 Hz       37.3 nV  +-  27.5   lag  -139.3 deg
+    9f  22496.3 Hz       84.7 nV  +-  26.1   lag    10.7 deg
+# run 17 start 10:59:32
+  modulation on, 10 s
+    1f   2499.6 Hz      163.4 nV  +-  34.9   lag   120.9 deg
+    2f   4999.2 Hz        7.0 nV  +-  10.5   lag    78.6 deg
+    3f   7498.8 Hz      161.3 nV  +-  16.4   lag   -74.8 deg
+    4f   9998.4 Hz       13.6 nV  +-   9.7   lag  -142.2 deg
+    5f  12498.0 Hz      326.7 nV  +-  16.7   lag   146.5 deg
+    6f  14997.6 Hz        9.9 nV  +-  14.5   lag    47.5 deg
+    7f  17497.2 Hz      153.0 nV  +-  14.1   lag   127.6 deg
+    8f  19996.7 Hz       74.0 nV  +-  21.4   lag  -135.9 deg
+    9f  22496.3 Hz       75.9 nV  +-  28.7   lag    22.8 deg
+# run 18 start 10:59:47
+  modulation on, 10 s
+    1f   2499.6 Hz      217.8 nV  +-  32.5   lag   140.0 deg
+    2f   4999.2 Hz       17.2 nV  +-  13.0   lag    24.3 deg
+    3f   7498.8 Hz      148.2 nV  +-   9.9   lag   -76.0 deg
+    4f   9998.4 Hz       15.4 nV  +-  12.8   lag   165.3 deg
+    5f  12498.0 Hz      307.7 nV  +-  11.0   lag   147.8 deg
+    6f  14997.6 Hz       15.9 nV  +-  11.4   lag   -50.6 deg
+    7f  17497.2 Hz      149.2 nV  +-  11.1   lag   125.1 deg
+    8f  19996.7 Hz      100.1 nV  +-  28.3   lag  -140.8 deg
+    9f  22496.3 Hz       97.8 nV  +-  17.2   lag    29.5 deg
+# run 19 start 11:00:02
+  modulation on, 10 s
+    1f   2499.6 Hz      160.6 nV  +-  42.8   lag   136.4 deg
+    2f   4999.2 Hz       14.4 nV  +-  11.1   lag   145.5 deg
+    3f   7498.8 Hz      149.4 nV  +-  12.9   lag   -75.9 deg
+    4f   9998.4 Hz       18.1 nV  +-  10.6   lag   108.4 deg
+    5f  12498.0 Hz      312.1 nV  +-  13.0   lag   148.0 deg
+    6f  14997.6 Hz       10.9 nV  +-  14.8   lag   -82.1 deg
+    7f  17497.2 Hz      152.1 nV  +-  11.2   lag   127.3 deg
+    8f  19996.7 Hz       45.6 nV  +-  29.9   lag  -108.7 deg
+    9f  22496.3 Hz       67.3 nV  +-  25.6   lag     8.2 deg
+# run 20 start 11:00:17
+  modulation on, 10 s
+    1f   2499.6 Hz      181.4 nV  +-  32.6   lag   120.9 deg
+    2f   4999.2 Hz       23.6 nV  +-  17.4   lag    84.5 deg
+    3f   7498.8 Hz      153.2 nV  +-  11.9   lag   -83.1 deg
+    4f   9998.4 Hz       15.0 nV  +-  10.1   lag   100.9 deg
+    5f  12498.0 Hz      320.5 nV  +-  15.9   lag   146.5 deg
+    6f  14997.6 Hz       12.2 nV  +-   9.3   lag    60.2 deg
+    7f  17497.2 Hz      165.6 nV  +-  15.8   lag   125.4 deg
+    8f  19996.7 Hz       78.5 nV  +-  24.4   lag  -114.9 deg
+    9f  22496.3 Hz       58.1 nV  +-  29.2   lag    20.3 deg
+# run 21 start 11:00:32
+  modulation on, 10 s
+    1f   2499.6 Hz      185.6 nV  +-  39.4   lag   147.2 deg
+    2f   4999.2 Hz       15.4 nV  +-  13.6   lag    79.5 deg
+    3f   7498.8 Hz      137.1 nV  +-   8.3   lag   -74.2 deg
+    4f   9998.4 Hz       13.7 nV  +-   8.7   lag  -159.9 deg
+    5f  12498.0 Hz      312.2 nV  +-  13.9   lag   149.2 deg
+    6f  14997.6 Hz       17.2 nV  +-  14.5   lag    13.4 deg
+    7f  17497.2 Hz      151.3 nV  +-  14.1   lag   125.6 deg
+    8f  19996.7 Hz       75.7 nV  +-  25.3   lag  -115.2 deg
+    9f  22496.3 Hz       40.1 nV  +-  30.2   lag    20.7 deg
+# run 22 start 11:00:47
+  modulation on, 9 s
+    1f   2499.6 Hz      129.6 nV  +-  28.7   lag   140.0 deg
+    2f   4999.2 Hz       14.6 nV  +-  14.1   lag    75.7 deg
+    3f   7498.8 Hz      140.9 nV  +-   8.9   lag   -72.3 deg
+    4f   9998.4 Hz       25.4 nV  +-  15.3   lag   156.4 deg
+    5f  12498.0 Hz      325.4 nV  +-  15.8   lag   144.5 deg
+    6f  14997.6 Hz        7.8 nV  +-  11.1   lag   -96.9 deg
+    7f  17497.2 Hz      160.2 nV  +-  15.5   lag   133.1 deg
+    8f  19996.7 Hz       58.8 nV  +-  20.6   lag  -114.8 deg
+    9f  22496.3 Hz       95.5 nV  +-  28.5   lag    30.7 deg
+# run 23 start 11:01:01
+  modulation on, 10 s
+    1f   2499.6 Hz      207.6 nV  +-  39.8   lag   132.3 deg
+    2f   4999.2 Hz       13.0 nV  +-  12.0   lag    43.4 deg
+    3f   7498.8 Hz      143.2 nV  +-   9.3   lag   -73.6 deg
+    4f   9998.4 Hz        3.7 nV  +-  11.4   lag    47.6 deg
+    5f  12498.0 Hz      311.5 nV  +-  15.2   lag   147.0 deg
+    6f  14997.6 Hz        8.6 nV  +-  10.7   lag    81.7 deg
+    7f  17497.2 Hz      154.4 nV  +-  14.6   lag   124.4 deg
+    8f  19996.7 Hz       39.9 nV  +-  20.9   lag  -148.6 deg
+    9f  22496.3 Hz       52.4 nV  +-  31.7   lag   -12.6 deg
+# run 24 start 11:01:16
+  modulation on, 10 s
+    1f   2499.6 Hz      173.0 nV  +-  40.0   lag   141.3 deg
+    2f   4999.2 Hz       25.7 nV  +-  12.7   lag    53.4 deg
+    3f   7498.8 Hz      155.6 nV  +-  11.8   lag   -81.3 deg
+    4f   9998.4 Hz        2.2 nV  +-   8.6   lag   177.1 deg
+    5f  12498.0 Hz      311.3 nV  +-  14.0   lag   147.6 deg
+    6f  14997.6 Hz        9.5 nV  +-  12.9   lag    92.2 deg
+    7f  17497.2 Hz      144.2 nV  +-  10.0   lag   125.2 deg
+    8f  19996.7 Hz       64.2 nV  +-  30.6   lag  -136.6 deg
+    9f  22496.3 Hz       79.4 nV  +-  23.3   lag    27.5 deg
+# run 25 start 11:01:31
+  modulation on, 10 s
+    1f   2499.6 Hz      136.2 nV  +-  31.1   lag   141.6 deg
+    2f   4999.2 Hz       15.8 nV  +-  14.0   lag   157.5 deg
+    3f   7498.8 Hz      153.2 nV  +-  14.1   lag   -82.4 deg
+    4f   9998.4 Hz        8.0 nV  +-  11.4   lag   142.3 deg
+    5f  12498.0 Hz      336.2 nV  +-  14.7   lag   150.1 deg
+    6f  14997.6 Hz        2.6 nV  +-   9.1   lag   137.5 deg
+    7f  17497.2 Hz      158.2 nV  +-  11.3   lag   127.3 deg
+    8f  19996.7 Hz       74.1 nV  +-  24.2   lag  -130.0 deg
+    9f  22496.3 Hz       72.8 nV  +-  27.4   lag    30.5 deg
+# run 26 start 11:01:46
+  modulation on, 9 s
+    1f   2499.6 Hz      147.8 nV  +-  42.6   lag   128.1 deg
+    2f   4999.2 Hz        6.1 nV  +-   9.8   lag    99.2 deg
+    3f   7498.8 Hz      135.4 nV  +-   8.2   lag   -70.0 deg
+    4f   9998.4 Hz       20.1 nV  +-  11.5   lag   137.1 deg
+    5f  12498.0 Hz      312.2 nV  +-  17.9   lag   145.4 deg
+    6f  14997.6 Hz        6.2 nV  +-  14.1   lag   125.6 deg
+    7f  17497.2 Hz      164.7 nV  +-  16.0   lag   127.6 deg
+    8f  19996.7 Hz       79.6 nV  +-  21.0   lag  -119.8 deg
+    9f  22496.3 Hz       62.6 nV  +-  30.2   lag    10.9 deg
+# run 27 start 11:02:01
+  modulation on, 10 s
+    1f   2499.6 Hz      213.4 nV  +-  35.4   lag   127.3 deg
+    2f   4999.2 Hz       17.2 nV  +-  13.4   lag    66.4 deg
+    3f   7498.8 Hz      136.9 nV  +-   7.9   lag   -73.7 deg
+    4f   9998.4 Hz       19.9 nV  +-   8.9   lag    75.6 deg
+    5f  12498.0 Hz      319.9 nV  +-  15.6   lag   147.3 deg
+    6f  14997.6 Hz        1.2 nV  +-   8.8   lag   -33.5 deg
+    7f  17497.2 Hz      160.3 nV  +-   9.8   lag   130.3 deg
+    8f  19996.7 Hz       65.9 nV  +-  26.0   lag  -151.6 deg
+    9f  22496.3 Hz       86.1 nV  +-  31.4   lag    23.8 deg
+# run 28 start 11:02:16
+  modulation on, 10 s
+    1f   2499.6 Hz      145.4 nV  +-  30.2   lag   123.3 deg
+    2f   4999.2 Hz       17.8 nV  +-  12.2   lag   121.8 deg
+    3f   7498.8 Hz      136.6 nV  +-   8.6   lag   -78.5 deg
+    4f   9998.4 Hz        8.6 nV  +-   9.9   lag    78.6 deg
+    5f  12498.0 Hz      334.1 nV  +-  17.6   lag   145.3 deg
+    6f  14997.6 Hz        3.6 nV  +-   6.9   lag    21.5 deg
+    7f  17497.2 Hz      171.1 nV  +-  10.3   lag   124.0 deg
+    8f  19996.7 Hz       54.2 nV  +-  32.1   lag  -121.8 deg
+    9f  22496.3 Hz       82.9 nV  +-  25.3   lag    21.4 deg
+# run 29 start 11:02:31
+  modulation on, 10 s
+    1f   2499.6 Hz      175.3 nV  +-  28.0   lag   132.5 deg
+    2f   4999.2 Hz        6.3 nV  +-  15.4   lag    41.2 deg
+    3f   7498.8 Hz      145.9 nV  +-  12.1   lag   -79.3 deg
+    4f   9998.4 Hz       21.8 nV  +-  13.3   lag   110.6 deg
+    5f  12498.0 Hz      321.8 nV  +-  12.2   lag   147.7 deg
+    6f  14997.6 Hz       18.6 nV  +-  11.0   lag   -15.6 deg
+    7f  17497.2 Hz      156.9 nV  +-  10.9   lag   124.4 deg
+    8f  19996.7 Hz       54.9 nV  +-  23.3   lag  -128.6 deg
+    9f  22496.3 Hz       58.5 nV  +-  28.0   lag    11.4 deg
+# run 30 start 11:02:45
+  modulation on, 9 s
+    1f   2499.6 Hz      196.2 nV  +-  35.8   lag   131.2 deg
+    2f   4999.2 Hz       11.4 nV  +-  13.7   lag   134.7 deg
+    3f   7498.8 Hz      138.9 nV  +-  12.0   lag   -79.1 deg
+    4f   9998.4 Hz       15.0 nV  +-  16.1   lag    88.9 deg
+    5f  12498.0 Hz      314.5 nV  +-  14.5   lag   148.1 deg
+    6f  14997.6 Hz       25.3 nV  +-  12.1   lag   -10.9 deg
+    7f  17497.2 Hz      149.7 nV  +-  10.6   lag   121.6 deg
+    8f  19996.7 Hz       54.2 nV  +-  25.8   lag  -128.7 deg
+    9f  22496.3 Hz       92.8 nV  +-  36.8   lag    24.1 deg
+# run 31 start 11:03:00
+  modulation on, 9 s
+    1f   2499.6 Hz      159.8 nV  +-  42.5   lag   131.6 deg
+    2f   4999.2 Hz       25.4 nV  +-  13.6   lag   113.3 deg
+    3f   7498.8 Hz      123.0 nV  +-  11.2   lag   -79.9 deg
+    4f   9998.4 Hz       11.8 nV  +-  12.5   lag   130.2 deg
+    5f  12498.0 Hz      327.2 nV  +-  14.9   lag   145.8 deg
+    6f  14997.6 Hz       32.3 nV  +-  10.7   lag    -6.3 deg
+    7f  17497.2 Hz      159.1 nV  +-  17.3   lag   123.4 deg
+    8f  19996.7 Hz       90.2 nV  +-  20.9   lag  -118.1 deg
+    9f  22496.3 Hz       46.2 nV  +-  22.2   lag    22.1 deg
+# run 32 start 11:03:15
+  modulation on, 9 s
+    1f   2499.6 Hz      161.1 nV  +-  50.1   lag   141.5 deg
+    2f   4999.2 Hz       28.8 nV  +-  11.9   lag    81.4 deg
+    3f   7498.8 Hz      145.5 nV  +-  13.8   lag   -75.5 deg
+    4f   9998.4 Hz       16.0 nV  +-  10.7   lag    84.1 deg
+    5f  12498.0 Hz      317.3 nV  +-  14.7   lag   145.2 deg
+    6f  14997.6 Hz       18.2 nV  +-  12.7   lag    11.0 deg
+    7f  17497.2 Hz      154.5 nV  +-  14.9   lag   114.6 deg
+    8f  19996.7 Hz       71.3 nV  +-  25.3   lag  -133.1 deg
+    9f  22496.3 Hz       87.5 nV  +-  23.7   lag    13.3 deg
+# run 33 start 11:03:30
+  modulation on, 10 s
+    1f   2499.6 Hz      144.0 nV  +-  35.8   lag   135.7 deg
+    2f   4999.2 Hz       25.3 nV  +-  10.0   lag    75.5 deg
+    3f   7498.8 Hz      146.0 nV  +-  12.3   lag   -82.4 deg
+    4f   9998.4 Hz       10.8 nV  +-  11.8   lag   173.4 deg
+    5f  12498.0 Hz      319.1 nV  +-  12.0   lag   146.5 deg
+    6f  14997.6 Hz       16.6 nV  +-  10.1   lag    38.8 deg
+    7f  17497.2 Hz      167.2 nV  +-  13.8   lag   121.9 deg
+    8f  19996.7 Hz       31.4 nV  +-  22.9   lag  -123.4 deg
+    9f  22496.3 Hz       54.8 nV  +-  24.0   lag     4.6 deg
+# run 34 start 11:03:45
+  modulation on, 10 s
+    1f   2499.6 Hz      218.6 nV  +-  35.4   lag   132.9 deg
+    2f   4999.2 Hz       19.0 nV  +-  11.7   lag   110.9 deg
+    3f   7498.8 Hz      143.9 nV  +-   8.0   lag   -84.6 deg
+    4f   9998.4 Hz        8.1 nV  +-   8.8   lag   165.7 deg
+    5f  12498.0 Hz      326.3 nV  +-  15.8   lag   147.7 deg
+    6f  14997.6 Hz        6.8 nV  +-  11.5   lag   -22.8 deg
+    7f  17497.2 Hz      165.0 nV  +-  11.3   lag   122.1 deg
+    8f  19996.7 Hz       69.3 nV  +-  16.9   lag  -140.5 deg
+    9f  22496.3 Hz       55.3 nV  +-  29.8   lag    49.4 deg
+# run 35 start 11:04:00
+  modulation on, 10 s
+    1f   2499.6 Hz      110.2 nV  +-  73.4   lag   106.7 deg
+    2f   4999.2 Hz       20.8 nV  +-  18.2   lag    75.0 deg
+    3f   7498.8 Hz      150.0 nV  +-  15.3   lag   -76.2 deg
+    4f   9998.4 Hz        1.2 nV  +-  12.2   lag  -158.5 deg
+    5f  12498.0 Hz      331.1 nV  +-  15.2   lag   144.9 deg
+    6f  14997.6 Hz        3.2 nV  +-  13.2   lag  -167.8 deg
+    7f  17497.2 Hz      168.5 nV  +-  12.6   lag   117.4 deg
+    8f  19996.7 Hz      100.2 nV  +-  16.6   lag  -112.8 deg
+    9f  22496.3 Hz       67.3 nV  +-  23.7   lag    32.5 deg
+# run 36 start 11:04:15
+  modulation on, 10 s
+    1f   2499.6 Hz      208.5 nV  +-  27.5   lag   135.7 deg
+    2f   4999.2 Hz       19.3 nV  +-  12.1   lag   115.1 deg
+    3f   7498.8 Hz      124.1 nV  +-  11.6   lag   -82.9 deg
+    4f   9998.4 Hz       26.9 nV  +-  10.3   lag    69.6 deg
+    5f  12498.0 Hz      327.8 nV  +-   9.7   lag   145.2 deg
+    6f  14997.6 Hz        4.4 nV  +-  10.6   lag    40.4 deg
+    7f  17497.2 Hz      176.6 nV  +-  14.9   lag   119.9 deg
+    8f  19996.7 Hz       59.5 nV  +-  19.3   lag  -140.3 deg
+    9f  22496.3 Hz       95.6 nV  +-  27.2   lag    15.2 deg
+# run 37 start 11:04:30
+  modulation on, 10 s
+    1f   2499.6 Hz      171.0 nV  +-  27.4   lag   132.4 deg
+    2f   4999.2 Hz       28.9 nV  +-  12.9   lag   126.0 deg
+    3f   7498.8 Hz      159.7 nV  +-   9.1   lag   -74.7 deg
+    4f   9998.4 Hz        2.6 nV  +-   8.6   lag   101.5 deg
+    5f  12498.0 Hz      286.9 nV  +-  12.0   lag   142.7 deg
+    6f  14997.6 Hz       13.9 nV  +-  10.8   lag    60.5 deg
+    7f  17497.2 Hz      152.5 nV  +-   8.8   lag   128.3 deg
+    8f  19996.7 Hz       48.5 nV  +-  30.2   lag  -129.9 deg
+    9f  22496.3 Hz       92.0 nV  +-  29.8   lag    20.3 deg
+# run 38 start 11:04:44
+  modulation on, 9 s
+    1f   2499.6 Hz      157.3 nV  +-  35.5   lag   130.2 deg
+    2f   4999.2 Hz       12.1 nV  +-   9.5   lag    18.0 deg
+    3f   7498.8 Hz      137.8 nV  +-  12.8   lag   -84.6 deg
+    4f   9998.4 Hz       10.8 nV  +-  11.9   lag   133.0 deg
+    5f  12498.0 Hz      332.7 nV  +-  13.6   lag   144.7 deg
+    6f  14997.6 Hz        5.4 nV  +-  15.4   lag   106.9 deg
+    7f  17497.2 Hz      155.9 nV  +-  11.1   lag   119.9 deg
+    8f  19996.7 Hz       55.4 nV  +-  26.1   lag  -118.9 deg
+    9f  22496.3 Hz      112.8 nV  +-  30.3   lag    35.6 deg
+# run 39 start 11:04:59
+  modulation on, 10 s
+    1f   2499.6 Hz      144.9 nV  +-  31.3   lag   131.4 deg
+    2f   4999.2 Hz       18.4 nV  +-   8.6   lag   126.7 deg
+    3f   7498.8 Hz      138.2 nV  +-  13.1   lag   -80.5 deg
+    4f   9998.4 Hz        6.2 nV  +-  12.0   lag   142.2 deg
+    5f  12498.0 Hz      346.1 nV  +-  13.5   lag   146.8 deg
+    6f  14997.6 Hz       14.6 nV  +-   9.9   lag   -15.5 deg
+    7f  17497.2 Hz      159.7 nV  +-  17.0   lag   122.1 deg
+    8f  19996.7 Hz       55.4 nV  +-  21.6   lag  -120.7 deg
+    9f  22496.3 Hz       81.0 nV  +-  22.0   lag    31.8 deg
+# run 40 start 11:05:14
+  modulation on, 10 s
+    1f   2499.6 Hz      197.6 nV  +-  40.5   lag   148.6 deg
+    2f   4999.2 Hz       18.6 nV  +-  11.7   lag   105.1 deg
+    3f   7498.8 Hz      144.4 nV  +-  12.2   lag   -80.4 deg
+    4f   9998.4 Hz       14.0 nV  +-  10.7   lag   165.8 deg
+    5f  12498.0 Hz      331.8 nV  +-  15.0   lag   146.1 deg
+    6f  14997.6 Hz        4.3 nV  +-  12.8   lag    90.7 deg
+    7f  17497.2 Hz      167.5 nV  +-  13.6   lag   122.0 deg
+    8f  19996.7 Hz       50.0 nV  +-  26.5   lag  -106.2 deg
+    9f  22496.3 Hz       47.2 nV  +-  30.9   lag    43.4 deg
+# run 41 start 11:05:29
+  modulation on, 10 s
+    1f   2499.6 Hz      193.4 nV  +-  36.4   lag   123.7 deg
+    2f   4999.2 Hz       11.4 nV  +-  12.7   lag   107.0 deg
+    3f   7498.8 Hz      129.7 nV  +-   8.8   lag   -75.3 deg
+    4f   9998.4 Hz        4.6 nV  +-  10.4   lag   168.9 deg
+    5f  12498.0 Hz      324.7 nV  +-  11.9   lag   147.9 deg
+    6f  14997.6 Hz        7.4 nV  +-  12.5   lag   -71.4 deg
+    7f  17497.2 Hz      163.0 nV  +-  14.2   lag   127.6 deg
+    8f  19996.7 Hz       37.9 nV  +-  30.5   lag  -140.0 deg
+    9f  22496.3 Hz       71.4 nV  +-  23.5   lag    36.4 deg
+# run 42 start 11:05:44
+  modulation on, 10 s
+    1f   2499.6 Hz      276.3 nV  +-  35.9   lag   135.4 deg
+    2f   4999.2 Hz       23.7 nV  +-  14.4   lag    87.3 deg
+    3f   7498.8 Hz      134.4 nV  +-  14.0   lag   -88.2 deg
+    4f   9998.4 Hz        8.8 nV  +-   9.8   lag   122.1 deg
+    5f  12498.0 Hz      336.0 nV  +-  14.6   lag   144.2 deg
+    6f  14997.6 Hz        3.1 nV  +-  14.8   lag    67.4 deg
+    7f  17497.2 Hz      145.1 nV  +-   9.6   lag   126.2 deg
+    8f  19996.7 Hz       43.0 nV  +-  16.0   lag  -144.5 deg
+    9f  22496.3 Hz       82.2 nV  +-  32.5   lag    35.1 deg
+# run 43 start 11:05:58
+  modulation on, 10 s
+    1f   2499.6 Hz      215.8 nV  +-  28.6   lag   119.7 deg
+    2f   4999.2 Hz       12.0 nV  +-   9.4   lag   -43.8 deg
+    3f   7498.8 Hz      117.0 nV  +-  12.2   lag   -81.8 deg
+    4f   9998.4 Hz        4.7 nV  +-  10.0   lag   177.6 deg
+    5f  12498.0 Hz      331.1 nV  +-  10.5   lag   146.1 deg
+    6f  14997.6 Hz       12.3 nV  +-   8.8   lag   -27.8 deg
+    7f  17497.2 Hz      158.3 nV  +-  10.9   lag   119.2 deg
+    8f  19996.7 Hz       75.2 nV  +-  20.2   lag  -114.3 deg
+    9f  22496.3 Hz       73.2 nV  +-  24.1   lag    40.3 deg
+# run 44 start 11:06:13
+  modulation on, 9 s
+    1f   2499.6 Hz      138.9 nV  +-  42.6   lag   127.6 deg
+    2f   4999.2 Hz        5.3 nV  +-  14.0   lag    44.5 deg
+    3f   7498.8 Hz      141.6 nV  +-  12.0   lag   -81.6 deg
+    4f   9998.4 Hz        6.5 nV  +-  12.6   lag    -5.5 deg
+    5f  12498.0 Hz      353.3 nV  +-  14.1   lag   145.9 deg
+    6f  14997.6 Hz       37.7 nV  +-  12.6   lag    12.4 deg
+    7f  17497.2 Hz      173.4 nV  +-  13.7   lag   125.6 deg
+    8f  19996.7 Hz       52.3 nV  +-  27.0   lag  -161.5 deg
+    9f  22496.3 Hz       94.5 nV  +-  23.7   lag    18.9 deg
+# run 45 start 11:06:28
+  modulation on, 10 s
+    1f   2499.6 Hz      194.0 nV  +-  25.4   lag   134.6 deg
+    2f   4999.2 Hz       20.5 nV  +-   9.7   lag    61.4 deg
+    3f   7498.8 Hz      136.5 nV  +-   8.6   lag   -85.9 deg
+    4f   9998.4 Hz       12.9 nV  +-   8.3   lag   139.2 deg
+    5f  12498.0 Hz      321.5 nV  +-  14.7   lag   148.4 deg
+    6f  14997.6 Hz        9.3 nV  +-  10.5   lag    18.0 deg
+    7f  17497.2 Hz      160.7 nV  +-  10.5   lag   124.3 deg
+    8f  19996.7 Hz       40.6 nV  +-  28.0   lag  -140.8 deg
+    9f  22496.3 Hz       89.6 nV  +-  30.0   lag     5.4 deg
+# run 46 start 11:06:43
+  modulation on, 9 s
+    1f   2499.6 Hz      130.3 nV  +-  40.3   lag   138.4 deg
+    2f   4999.2 Hz       26.9 nV  +-  14.5   lag    68.7 deg
+    3f   7498.8 Hz      112.8 nV  +-   7.8   lag   -79.4 deg
+    4f   9998.4 Hz       16.0 nV  +-   9.2   lag  -177.1 deg
+    5f  12498.0 Hz      337.4 nV  +-  18.7   lag   145.6 deg
+    6f  14997.6 Hz       14.2 nV  +-  11.4   lag   -32.1 deg
+    7f  17497.2 Hz      164.6 nV  +-  14.1   lag   118.1 deg
+    8f  19996.7 Hz       66.9 nV  +-  19.2   lag  -146.2 deg
+    9f  22496.3 Hz       97.4 nV  +-  22.6   lag    34.9 deg

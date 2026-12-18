@@ -1,0 +1,504 @@
+# round 1, 2500 Hz, 150 mA, start 13:45:59
+LIMITS OFF: DAC 300 mV
+channel d, 150 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz      111.9 nV  +-  88.2   lag   -87.3 deg
+    2f   4999.2 Hz       20.2 nV  +-  18.8   lag   106.4 deg
+    3f   7498.8 Hz       55.1 nV  +-  67.5   lag    62.6 deg
+    4f   9998.4 Hz       25.9 nV  +-   8.6   lag   -77.0 deg
+    5f  12498.0 Hz       51.4 nV  +-  32.6   lag    36.7 deg
+    6f  14997.6 Hz       24.7 nV  +-  12.5   lag   175.5 deg
+    7f  17497.2 Hz       32.3 nV  +-  37.7   lag   -76.5 deg
+    8f  19996.7 Hz       22.7 nV  +-  32.0   lag  -142.1 deg
+    9f  22496.3 Hz       42.8 nV  +-  20.6   lag     3.1 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      494.5 nV  +-  69.9   lag   138.1 deg
+    2f   4999.2 Hz       20.6 nV  +-  15.5   lag   157.8 deg
+    3f   7498.8 Hz      107.3 nV  +-  23.8   lag    52.9 deg
+    4f   9998.4 Hz       23.3 nV  +-   9.1   lag   -31.6 deg
+    5f  12498.0 Hz      177.8 nV  +-  15.4   lag   117.3 deg
+    6f  14997.6 Hz       17.0 nV  +-  12.8   lag   124.0 deg
+    7f  17497.2 Hz      277.5 nV  +-  14.7   lag    31.1 deg
+    8f  19996.7 Hz      190.3 nV  +-  18.3   lag    -2.1 deg
+    9f  22496.3 Hz      413.2 nV  +-  17.8   lag  -129.4 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_150mA_50percentDuty_r1.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_150mA_50percentDuty_r1.csv
+# round 1, 2500 Hz, 300 mA, start 13:46:17
+LIMITS OFF: DAC 600 mV
+channel d, 300 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz       48.1 nV  +-  46.1   lag   -71.9 deg
+    2f   4999.2 Hz       24.4 nV  +-  24.3   lag    36.3 deg
+    3f   7498.8 Hz       21.4 nV  +-  16.9   lag     4.5 deg
+    4f   9998.4 Hz       24.0 nV  +-  18.3   lag   162.5 deg
+    5f  12498.0 Hz       15.3 nV  +-  17.0   lag   -61.5 deg
+    6f  14997.6 Hz       23.0 nV  +-   9.8   lag   -69.6 deg
+    7f  17497.2 Hz       14.2 nV  +-  37.6   lag     5.5 deg
+    8f  19996.7 Hz       45.8 nV  +-  23.9   lag  -157.0 deg
+    9f  22496.3 Hz       19.8 nV  +-  27.0   lag   158.4 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      564.6 nV  +-  39.5   lag   146.2 deg
+    2f   4999.2 Hz       21.8 nV  +-   9.6   lag    -0.6 deg
+    3f   7498.8 Hz       22.8 nV  +-  14.9   lag    69.6 deg
+    4f   9998.4 Hz       13.3 nV  +-   9.0   lag    74.8 deg
+    5f  12498.0 Hz      319.1 nV  +-  10.0   lag   122.2 deg
+    6f  14997.6 Hz       12.5 nV  +-  10.1   lag   108.9 deg
+    7f  17497.2 Hz      324.3 nV  +-  13.1   lag    40.9 deg
+    8f  19996.7 Hz       40.3 nV  +-  16.2   lag  -169.5 deg
+    9f  22496.3 Hz      479.2 nV  +-  14.2   lag  -145.9 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_300mA_50percentDuty_r1.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_300mA_50percentDuty_r1.csv
+# round 1, 2500 Hz, 600 mA, start 13:46:35
+LIMITS OFF: DAC 1200 mV
+channel d, 600 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz       65.7 nV  +-  58.6   lag   -51.9 deg
+    2f   4999.2 Hz       26.0 nV  +-  18.5   lag   144.5 deg
+    3f   7498.8 Hz       19.8 nV  +-  19.6   lag   125.7 deg
+    4f   9998.4 Hz       13.2 nV  +-  18.5   lag    28.2 deg
+    5f  12498.0 Hz       31.5 nV  +-  11.8   lag    30.7 deg
+    6f  14997.6 Hz       13.4 nV  +-  28.3   lag    49.7 deg
+    7f  17497.2 Hz       18.6 nV  +-  24.7   lag    67.1 deg
+    8f  19996.7 Hz       52.3 nV  +-  22.7   lag   160.2 deg
+    9f  22496.3 Hz       21.1 nV  +-  40.9   lag   119.5 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      785.4 nV  +-  55.1   lag   148.5 deg
+    2f   4999.2 Hz       10.0 nV  +-   9.4   lag    95.3 deg
+    3f   7498.8 Hz      149.6 nV  +-  13.9   lag    16.9 deg
+    4f   9998.4 Hz        4.4 nV  +-   9.3   lag   115.3 deg
+    5f  12498.0 Hz      691.5 nV  +-  10.0   lag   131.2 deg
+    6f  14997.6 Hz       11.4 nV  +-  13.0   lag    69.6 deg
+    7f  17497.2 Hz      721.2 nV  +-  15.6   lag    38.6 deg
+    8f  19996.7 Hz       28.8 nV  +-  24.4   lag   -14.1 deg
+    9f  22496.3 Hz      877.1 nV  +-  23.1   lag  -147.8 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_600mA_50percentDuty_r1.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_600mA_50percentDuty_r1.csv
+# round 1, 3500 Hz, 150 mA, start 13:46:53
+LIMITS OFF: DAC 300 mV
+channel d, 150 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz       24.0 nV  +-  30.4   lag   128.2 deg
+    2f   6997.7 Hz       24.9 nV  +-  30.8   lag   -20.7 deg
+    3f  10496.6 Hz       14.0 nV  +-  19.9   lag  -122.8 deg
+    4f  13995.4 Hz       28.5 nV  +-   9.5   lag     9.0 deg
+    5f  17494.3 Hz       13.4 nV  +-  16.6   lag    80.1 deg
+    6f  20993.2 Hz        8.8 nV  +-  33.3   lag   -28.1 deg
+  modulation on, 12 s
+    1f   3498.9 Hz      229.0 nV  +-  13.7   lag   -62.6 deg
+    2f   6997.7 Hz       48.9 nV  +-   9.0   lag    31.8 deg
+    3f  10496.6 Hz      236.8 nV  +-   8.7   lag   111.9 deg
+    4f  13995.4 Hz       20.1 nV  +-  11.5   lag  -115.0 deg
+    5f  17494.3 Hz      271.1 nV  +-  12.1   lag    47.8 deg
+    6f  20993.2 Hz       22.0 nV  +-  18.5   lag   -83.3 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_150mA_50percentDuty_r1.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_150mA_50percentDuty_r1.csv
+# round 1, 3500 Hz, 300 mA, start 13:47:11
+LIMITS OFF: DAC 600 mV
+channel d, 300 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz       10.8 nV  +-  16.4   lag  -134.8 deg
+    2f   6997.7 Hz       21.4 nV  +-   8.3   lag  -178.4 deg
+    3f  10496.6 Hz       33.5 nV  +-  15.8   lag    15.2 deg
+    4f  13995.4 Hz       38.4 nV  +-  44.8   lag  -166.2 deg
+    5f  17494.3 Hz       15.0 nV  +-  17.7   lag    75.5 deg
+    6f  20993.2 Hz       32.1 nV  +-  12.1   lag   117.7 deg
+  modulation on, 12 s
+    1f   3498.9 Hz      309.7 nV  +-  12.0   lag   -65.0 deg
+    2f   6997.7 Hz       15.5 nV  +-  10.7   lag   148.9 deg
+    3f  10496.6 Hz      507.4 nV  +-   9.6   lag   112.8 deg
+    4f  13995.4 Hz       14.9 nV  +-   7.0   lag  -144.7 deg
+    5f  17494.3 Hz      574.8 nV  +-   9.5   lag    42.0 deg
+    6f  20993.2 Hz       33.5 nV  +-  16.7   lag    30.2 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_300mA_50percentDuty_r1.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_300mA_50percentDuty_r1.csv
+# round 1, 3500 Hz, 600 mA, start 13:47:29
+LIMITS OFF: DAC 1200 mV
+channel d, 600 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz        5.3 nV  +-  14.8   lag   100.7 deg
+    2f   6997.7 Hz       10.2 nV  +-   9.8   lag  -147.8 deg
+    3f  10496.6 Hz       25.0 nV  +-  26.7   lag  -115.8 deg
+    4f  13995.4 Hz       18.4 nV  +-  17.2   lag   154.7 deg
+    5f  17494.3 Hz       13.7 nV  +-  19.3   lag   -50.6 deg
+    6f  20993.2 Hz       27.6 nV  +-  21.0   lag   146.6 deg
+  modulation on, 12 s
+    1f   3498.9 Hz      450.2 nV  +-  15.3   lag   -67.8 deg
+    2f   6997.7 Hz       11.4 nV  +-  10.9   lag    89.6 deg
+    3f  10496.6 Hz      948.5 nV  +-   8.3   lag   105.7 deg
+    4f  13995.4 Hz        6.6 nV  +-  10.2   lag    98.8 deg
+    5f  17494.3 Hz     1049.7 nV  +-  13.5   lag    37.6 deg
+    6f  20993.2 Hz       62.0 nV  +-  16.3   lag  -140.5 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_600mA_50percentDuty_r1.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_600mA_50percentDuty_r1.csv
+# round 2, 2500 Hz, 150 mA, start 13:47:47
+LIMITS OFF: DAC 300 mV
+channel d, 150 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz       45.9 nV  +-  63.8   lag     9.5 deg
+    2f   4999.2 Hz       23.9 nV  +-  16.7   lag   -66.3 deg
+    3f   7498.8 Hz        1.9 nV  +-  21.1   lag    82.2 deg
+    4f   9998.4 Hz       32.7 nV  +-  11.1   lag    94.3 deg
+    5f  12498.0 Hz       22.6 nV  +-  32.2   lag   -77.6 deg
+    6f  14997.6 Hz       30.4 nV  +-  21.3   lag  -165.8 deg
+    7f  17497.2 Hz       29.7 nV  +-  35.9   lag   119.8 deg
+    8f  19996.7 Hz       16.0 nV  +-  24.2   lag    10.8 deg
+    9f  22496.3 Hz       26.9 nV  +-  23.8   lag   157.3 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      358.8 nV  +-  36.8   lag   148.7 deg
+    2f   4999.2 Hz       17.9 nV  +-   8.5   lag  -155.7 deg
+    3f   7498.8 Hz      111.7 nV  +-   8.3   lag    86.8 deg
+    4f   9998.4 Hz       17.2 nV  +-   9.8   lag     6.4 deg
+    5f  12498.0 Hz      209.8 nV  +-  10.1   lag   127.2 deg
+    6f  14997.6 Hz       14.0 nV  +-   9.6   lag   133.8 deg
+    7f  17497.2 Hz      274.5 nV  +-   8.1   lag    53.2 deg
+    8f  19996.7 Hz      162.1 nV  +-  19.1   lag    64.8 deg
+    9f  22496.3 Hz      281.4 nV  +-  23.0   lag  -104.3 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_150mA_50percentDuty_r2.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_150mA_50percentDuty_r2.csv
+# round 2, 2500 Hz, 300 mA, start 13:48:05
+LIMITS OFF: DAC 600 mV
+channel d, 300 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz       27.7 nV  +-  36.9   lag  -143.5 deg
+    2f   4999.2 Hz       15.9 nV  +-  15.3   lag  -130.4 deg
+    3f   7498.8 Hz       16.6 nV  +-  23.3   lag  -162.1 deg
+    4f   9998.4 Hz       21.1 nV  +-  27.9   lag    26.9 deg
+    5f  12498.0 Hz       24.6 nV  +-  16.1   lag    87.5 deg
+    6f  14997.6 Hz       37.3 nV  +-  17.3   lag   -36.9 deg
+    7f  17497.2 Hz       32.9 nV  +-  27.6   lag     2.1 deg
+    8f  19996.7 Hz       43.2 nV  +-  11.3   lag   -81.2 deg
+    9f  22496.3 Hz       40.7 nV  +-  25.1   lag  -140.3 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      574.6 nV  +-  58.7   lag   152.8 deg
+    2f   4999.2 Hz       20.4 nV  +-   9.4   lag    51.3 deg
+    3f   7498.8 Hz       18.3 nV  +-  13.1   lag    41.6 deg
+    4f   9998.4 Hz       17.0 nV  +-  11.5   lag    66.0 deg
+    5f  12498.0 Hz      320.8 nV  +-  14.4   lag   127.8 deg
+    6f  14997.6 Hz       23.2 nV  +-   8.4   lag    42.3 deg
+    7f  17497.2 Hz      325.4 nV  +-  11.3   lag    40.2 deg
+    8f  19996.7 Hz       72.2 nV  +-  14.1   lag  -177.9 deg
+    9f  22496.3 Hz      452.1 nV  +-  10.5   lag  -142.3 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_300mA_50percentDuty_r2.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_300mA_50percentDuty_r2.csv
+# round 2, 2500 Hz, 600 mA, start 13:48:23
+LIMITS OFF: DAC 1200 mV
+channel d, 600 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz       77.4 nV  +-  67.6   lag   140.2 deg
+    2f   4999.2 Hz       22.1 nV  +-  33.3   lag   -34.9 deg
+    3f   7498.8 Hz       24.0 nV  +-  17.9   lag   126.2 deg
+    4f   9998.4 Hz       12.2 nV  +-  14.8   lag   153.8 deg
+    5f  12498.0 Hz       24.9 nV  +-  35.2   lag    16.1 deg
+    6f  14997.6 Hz       24.3 nV  +-  29.8   lag  -123.2 deg
+    7f  17497.2 Hz       56.8 nV  +-  21.6   lag    69.1 deg
+    8f  19996.7 Hz       15.6 nV  +-  24.9   lag  -111.7 deg
+    9f  22496.3 Hz       31.4 nV  +-  34.6   lag   167.0 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      861.5 nV  +-  79.5   lag   146.9 deg
+    2f   4999.2 Hz        4.3 nV  +-  11.2   lag   -91.7 deg
+    3f   7498.8 Hz      138.9 nV  +-  30.3   lag    18.4 deg
+    4f   9998.4 Hz        1.0 nV  +-   9.2   lag   -24.8 deg
+    5f  12498.0 Hz      682.7 nV  +-  15.5   lag   135.9 deg
+    6f  14997.6 Hz       10.8 nV  +-   9.6   lag   -20.2 deg
+    7f  17497.2 Hz      772.5 nV  +-  17.2   lag    40.1 deg
+    8f  19996.7 Hz       36.3 nV  +-  16.0   lag   -66.6 deg
+    9f  22496.3 Hz      879.6 nV  +-  20.0   lag  -146.5 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_600mA_50percentDuty_r2.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_600mA_50percentDuty_r2.csv
+# round 2, 3500 Hz, 150 mA, start 13:48:41
+LIMITS OFF: DAC 300 mV
+channel d, 150 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz        3.9 nV  +-  38.2   lag   151.8 deg
+    2f   6997.7 Hz       24.4 nV  +-  21.7   lag    35.3 deg
+    3f  10496.6 Hz       13.9 nV  +-  26.5   lag  -124.8 deg
+    4f  13995.4 Hz       13.6 nV  +-  18.2   lag   -50.3 deg
+    5f  17494.3 Hz        5.9 nV  +-  29.7   lag   157.8 deg
+    6f  20993.2 Hz       19.6 nV  +-  21.4   lag  -127.1 deg
+  modulation on, 12 s
+    1f   3498.9 Hz      201.9 nV  +-  13.0   lag   -66.0 deg
+    2f   6997.7 Hz       51.4 nV  +-  10.3   lag    29.3 deg
+    3f  10496.6 Hz      203.5 nV  +-  10.6   lag   114.5 deg
+    4f  13995.4 Hz       15.4 nV  +-  13.0   lag   158.9 deg
+    5f  17494.3 Hz      250.4 nV  +-   9.6   lag    41.9 deg
+    6f  20993.2 Hz       22.3 nV  +-  15.0   lag    -6.1 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_150mA_50percentDuty_r2.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_150mA_50percentDuty_r2.csv
+# round 2, 3500 Hz, 300 mA, start 13:48:58
+LIMITS OFF: DAC 600 mV
+channel d, 300 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz       30.4 nV  +-  20.3   lag    29.2 deg
+    2f   6997.7 Hz       44.0 nV  +-  28.5   lag   121.4 deg
+    3f  10496.6 Hz       20.6 nV  +-  15.2   lag  -140.2 deg
+    4f  13995.4 Hz       24.2 nV  +-  34.8   lag    16.3 deg
+    5f  17494.3 Hz       24.6 nV  +-  19.0   lag    89.5 deg
+    6f  20993.2 Hz       27.9 nV  +-  24.4   lag  -113.2 deg
+  modulation on, 12 s
+    1f   3498.9 Hz      289.0 nV  +-  12.8   lag   -63.0 deg
+    2f   6997.7 Hz       16.3 nV  +-  12.1   lag   148.0 deg
+    3f  10496.6 Hz      506.2 nV  +-   8.9   lag   111.5 deg
+    4f  13995.4 Hz        5.3 nV  +-   9.9   lag   122.3 deg
+    5f  17494.3 Hz      586.0 nV  +-  11.6   lag    42.6 deg
+    6f  20993.2 Hz       31.9 nV  +-  11.8   lag     6.9 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_300mA_50percentDuty_r2.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_300mA_50percentDuty_r2.csv
+# round 2, 3500 Hz, 600 mA, start 13:49:16
+LIMITS OFF: DAC 1200 mV
+channel d, 600 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz       19.7 nV  +-  20.9   lag    90.0 deg
+    2f   6997.7 Hz       14.3 nV  +-  25.9   lag   -33.1 deg
+    3f  10496.6 Hz       27.3 nV  +-  20.5   lag   -21.2 deg
+    4f  13995.4 Hz        6.1 nV  +-  37.0   lag  -177.2 deg
+    5f  17494.3 Hz       17.1 nV  +-   9.4   lag  -133.4 deg
+    6f  20993.2 Hz       33.5 nV  +-  14.7   lag   130.5 deg
+  modulation on, 12 s
+    1f   3498.9 Hz      446.3 nV  +-  14.1   lag   -68.2 deg
+    2f   6997.7 Hz        4.9 nV  +-   9.5   lag   179.9 deg
+    3f  10496.6 Hz      930.2 nV  +-  15.0   lag   107.1 deg
+    4f  13995.4 Hz       25.2 nV  +-  10.2   lag  -164.7 deg
+    5f  17494.3 Hz     1047.7 nV  +-  10.7   lag    39.0 deg
+    6f  20993.2 Hz       68.0 nV  +-  17.9   lag  -134.3 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_600mA_50percentDuty_r2.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_600mA_50percentDuty_r2.csv
+# round 3, 2500 Hz, 150 mA, start 13:49:34
+LIMITS OFF: DAC 300 mV
+channel d, 150 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz      108.6 nV  +-  38.9   lag     1.7 deg
+    2f   4999.2 Hz       36.6 nV  +-  13.9   lag    52.3 deg
+    3f   7498.8 Hz       13.8 nV  +-  18.4   lag   158.9 deg
+    4f   9998.4 Hz       35.9 nV  +-   4.2   lag  -166.0 deg
+    5f  12498.0 Hz        4.8 nV  +-  22.8   lag   -61.5 deg
+    6f  14997.6 Hz        6.4 nV  +-  17.2   lag   134.8 deg
+    7f  17497.2 Hz       17.3 nV  +-  18.0   lag  -120.8 deg
+    8f  19996.7 Hz       21.2 nV  +-  18.3   lag   -31.7 deg
+    9f  22496.3 Hz       56.2 nV  +-  27.5   lag    80.3 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      375.6 nV  +-  38.3   lag   156.5 deg
+    2f   4999.2 Hz       18.8 nV  +-  11.6   lag   137.7 deg
+    3f   7498.8 Hz       85.3 nV  +-  15.8   lag    94.2 deg
+    4f   9998.4 Hz       27.6 nV  +-  12.2   lag    44.4 deg
+    5f  12498.0 Hz      228.5 nV  +-   9.4   lag   131.0 deg
+    6f  14997.6 Hz       25.2 nV  +-  12.7   lag  -179.3 deg
+    7f  17497.2 Hz      251.9 nV  +-  17.6   lag    57.6 deg
+    8f  19996.7 Hz      171.6 nV  +-  21.7   lag    96.5 deg
+    9f  22496.3 Hz      163.7 nV  +-  16.2   lag   -84.5 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_150mA_50percentDuty_r3.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_150mA_50percentDuty_r3.csv
+# round 3, 2500 Hz, 300 mA, start 13:49:52
+LIMITS OFF: DAC 600 mV
+channel d, 300 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz       47.1 nV  +- 104.2   lag   171.7 deg
+    2f   4999.2 Hz       15.9 nV  +-  21.4   lag   107.1 deg
+    3f   7498.8 Hz       20.7 nV  +-   9.2   lag   -91.6 deg
+    4f   9998.4 Hz       15.2 nV  +-  22.6   lag  -149.7 deg
+    5f  12498.0 Hz       18.8 nV  +-  30.1   lag   -40.0 deg
+    6f  14997.6 Hz       33.0 nV  +-  12.9   lag   125.5 deg
+    7f  17497.2 Hz        4.3 nV  +-  12.4   lag    88.2 deg
+    8f  19996.7 Hz       60.2 nV  +-  13.7   lag   -45.0 deg
+    9f  22496.3 Hz       22.2 nV  +-  34.3   lag   166.3 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      533.0 nV  +-  31.7   lag   146.4 deg
+    2f   4999.2 Hz        9.6 nV  +-  12.0   lag    47.6 deg
+    3f   7498.8 Hz       31.4 nV  +-  11.3   lag   120.6 deg
+    4f   9998.4 Hz       25.4 nV  +-  12.8   lag    67.6 deg
+    5f  12498.0 Hz      306.6 nV  +-  10.7   lag   128.9 deg
+    6f  14997.6 Hz       14.4 nV  +-   9.9   lag     0.5 deg
+    7f  17497.2 Hz      316.8 nV  +-  14.7   lag    36.8 deg
+    8f  19996.7 Hz       83.3 nV  +-  20.3   lag  -177.8 deg
+    9f  22496.3 Hz      443.4 nV  +-  16.8   lag  -143.3 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_300mA_50percentDuty_r3.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_300mA_50percentDuty_r3.csv
+# round 3, 2500 Hz, 600 mA, start 13:50:10
+LIMITS OFF: DAC 1200 mV
+channel d, 600 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz      102.8 nV  +-  91.7   lag  -177.5 deg
+    2f   4999.2 Hz       21.8 nV  +-  21.5   lag    24.6 deg
+    3f   7498.8 Hz       39.1 nV  +-  36.0   lag     9.5 deg
+    4f   9998.4 Hz        3.8 nV  +-  26.7   lag   -87.1 deg
+    5f  12498.0 Hz       26.8 nV  +-  18.5   lag   -48.9 deg
+    6f  14997.6 Hz       15.6 nV  +-  15.2   lag   -97.6 deg
+    7f  17497.2 Hz       29.2 nV  +-  26.9   lag  -116.7 deg
+    8f  19996.7 Hz       18.5 nV  +-  39.4   lag   -35.4 deg
+    9f  22496.3 Hz       49.4 nV  +-  15.9   lag    16.8 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      775.4 nV  +-  27.1   lag   149.4 deg
+    2f   4999.2 Hz        1.4 nV  +-   9.2   lag   -55.0 deg
+    3f   7498.8 Hz      115.8 nV  +-  12.8   lag    22.5 deg
+    4f   9998.4 Hz       11.8 nV  +-  11.6   lag   142.6 deg
+    5f  12498.0 Hz      671.3 nV  +-  12.2   lag   136.3 deg
+    6f  14997.6 Hz       14.5 nV  +-  10.5   lag  -106.3 deg
+    7f  17497.2 Hz      756.5 nV  +-  14.5   lag    40.2 deg
+    8f  19996.7 Hz       52.5 nV  +-  14.8   lag   -63.4 deg
+    9f  22496.3 Hz      850.4 nV  +-  17.5   lag  -146.2 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_600mA_50percentDuty_r3.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_600mA_50percentDuty_r3.csv
+# round 3, 3500 Hz, 150 mA, start 13:50:28
+LIMITS OFF: DAC 300 mV
+channel d, 150 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz       33.8 nV  +-  22.7   lag   130.0 deg
+    2f   6997.7 Hz       39.9 nV  +-  29.0   lag    53.0 deg
+    3f  10496.6 Hz       26.5 nV  +-  20.3   lag   -58.4 deg
+    4f  13995.4 Hz       41.0 nV  +-  24.6   lag    51.2 deg
+    5f  17494.3 Hz       28.2 nV  +-  17.5   lag   -30.3 deg
+    6f  20993.2 Hz       12.9 nV  +-  22.1   lag    43.2 deg
+  modulation on, 11 s
+    1f   3498.9 Hz      225.2 nV  +-  17.7   lag   -63.4 deg
+    2f   6997.7 Hz       35.6 nV  +-   8.8   lag    19.3 deg
+    3f  10496.6 Hz      218.1 nV  +-  11.1   lag   118.4 deg
+    4f  13995.4 Hz       11.2 nV  +-  10.9   lag  -128.4 deg
+    5f  17494.3 Hz      273.0 nV  +-  14.6   lag    46.8 deg
+    6f  20993.2 Hz       33.7 nV  +-  13.5   lag   -64.5 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_150mA_50percentDuty_r3.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_150mA_50percentDuty_r3.csv
+# round 3, 3500 Hz, 300 mA, start 13:50:46
+LIMITS OFF: DAC 600 mV
+channel d, 300 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz       27.4 nV  +-  30.8   lag    37.4 deg
+    2f   6997.7 Hz       28.0 nV  +-  24.1   lag   125.2 deg
+    3f  10496.6 Hz        6.8 nV  +-  19.6   lag    22.8 deg
+    4f  13995.4 Hz       18.0 nV  +-  14.4   lag   159.1 deg
+    5f  17494.3 Hz       16.5 nV  +-  11.6   lag   -70.1 deg
+    6f  20993.2 Hz       35.5 nV  +-  33.4   lag     7.3 deg
+  modulation on, 12 s
+    1f   3498.9 Hz      295.2 nV  +-  12.2   lag   -66.6 deg
+    2f   6997.7 Hz       19.6 nV  +-  11.8   lag  -165.3 deg
+    3f  10496.6 Hz      492.9 nV  +-  11.0   lag   111.6 deg
+    4f  13995.4 Hz        8.9 nV  +-   9.7   lag   142.3 deg
+    5f  17494.3 Hz      578.6 nV  +-  11.4   lag    41.6 deg
+    6f  20993.2 Hz       43.2 nV  +-  20.8   lag    30.9 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_300mA_50percentDuty_r3.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_300mA_50percentDuty_r3.csv
+# round 3, 3500 Hz, 600 mA, start 13:51:03
+LIMITS OFF: DAC 1200 mV
+channel d, 600 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz       13.8 nV  +-  29.8   lag   119.1 deg
+    2f   6997.7 Hz        4.7 nV  +-  20.8   lag  -167.7 deg
+    3f  10496.6 Hz       11.5 nV  +-  12.7   lag    32.5 deg
+    4f  13995.4 Hz        6.5 nV  +-  22.0   lag     4.7 deg
+    5f  17494.3 Hz       15.2 nV  +-  42.3   lag   133.4 deg
+    6f  20993.2 Hz       11.0 nV  +-  13.4   lag  -150.0 deg
+  modulation on, 12 s
+    1f   3498.9 Hz      446.2 nV  +-  13.3   lag   -67.6 deg
+    2f   6997.7 Hz       17.7 nV  +-   8.8   lag   -13.7 deg
+    3f  10496.6 Hz      924.2 nV  +-  15.1   lag   106.9 deg
+    4f  13995.4 Hz       17.9 nV  +-   9.5   lag  -122.8 deg
+    5f  17494.3 Hz     1052.9 nV  +-   9.1   lag    39.6 deg
+    6f  20993.2 Hz       44.8 nV  +-  14.9   lag  -132.7 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_600mA_50percentDuty_r3.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_600mA_50percentDuty_r3.csv
+# round 4, 2500 Hz, 150 mA, start 13:51:21
+LIMITS OFF: DAC 300 mV
+channel d, 150 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz      100.8 nV  +-  37.3   lag   -32.4 deg
+    2f   4999.2 Hz       41.5 nV  +-  28.9   lag   -51.0 deg
+    3f   7498.8 Hz       26.6 nV  +-  15.0   lag   122.0 deg
+    4f   9998.4 Hz       32.0 nV  +-  18.2   lag  -173.2 deg
+    5f  12498.0 Hz       14.9 nV  +-  20.5   lag  -139.0 deg
+    6f  14997.6 Hz       17.9 nV  +-  10.9   lag    77.9 deg
+    7f  17497.2 Hz       15.3 nV  +-  18.6   lag    17.4 deg
+    8f  19996.7 Hz       45.2 nV  +-  22.2   lag   133.9 deg
+    9f  22496.3 Hz       24.3 nV  +-  31.1   lag   142.0 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      442.7 nV  +-  38.8   lag   147.1 deg
+    2f   4999.2 Hz       16.1 nV  +-  12.9   lag   170.2 deg
+    3f   7498.8 Hz      116.1 nV  +-  14.5   lag   100.7 deg
+    4f   9998.4 Hz       24.7 nV  +-   7.4   lag    38.5 deg
+    5f  12498.0 Hz      218.3 nV  +-  12.6   lag   134.0 deg
+    6f  14997.6 Hz       15.2 nV  +-  10.8   lag   129.7 deg
+    7f  17497.2 Hz      240.3 nV  +-   9.6   lag    62.1 deg
+    8f  19996.7 Hz      177.5 nV  +-  16.6   lag   112.1 deg
+    9f  22496.3 Hz      119.8 nV  +-  17.3   lag   -73.7 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_150mA_50percentDuty_r4.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_150mA_50percentDuty_r4.csv
+# round 4, 2500 Hz, 300 mA, start 13:51:39
+LIMITS OFF: DAC 600 mV
+channel d, 300 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz      122.3 nV  +-  90.1   lag  -131.7 deg
+    2f   4999.2 Hz       23.6 nV  +-  20.8   lag    35.7 deg
+    3f   7498.8 Hz       25.0 nV  +-  14.2   lag   140.4 deg
+    4f   9998.4 Hz       29.3 nV  +-  22.9   lag    82.7 deg
+    5f  12498.0 Hz        8.5 nV  +-  17.7   lag    78.2 deg
+    6f  14997.6 Hz       30.2 nV  +-  13.6   lag     5.9 deg
+    7f  17497.2 Hz       22.1 nV  +-  31.5   lag   173.4 deg
+    8f  19996.7 Hz       28.2 nV  +-  17.7   lag    -3.4 deg
+    9f  22496.3 Hz        5.4 nV  +-   8.6   lag   105.5 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      569.3 nV  +-  29.0   lag   146.1 deg
+    2f   4999.2 Hz        9.7 nV  +-   8.5   lag   130.9 deg
+    3f   7498.8 Hz       24.9 nV  +-  14.5   lag    95.4 deg
+    4f   9998.4 Hz       28.2 nV  +-  11.5   lag    54.8 deg
+    5f  12498.0 Hz      320.6 nV  +-  14.0   lag   127.8 deg
+    6f  14997.6 Hz       14.8 nV  +-   9.8   lag    36.7 deg
+    7f  17497.2 Hz      336.2 nV  +-  14.4   lag    33.8 deg
+    8f  19996.7 Hz       69.3 nV  +-  17.3   lag  -148.1 deg
+    9f  22496.3 Hz      394.2 nV  +-  18.1   lag  -139.4 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_300mA_50percentDuty_r4.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_300mA_50percentDuty_r4.csv
+# round 4, 2500 Hz, 600 mA, start 13:51:57
+LIMITS OFF: DAC 1200 mV
+channel d, 600 mA, 50 % duty, f_mod 2499.5932 Hz (p_bclk 1229), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   2499.6 Hz       68.7 nV  +-  54.9   lag  -179.5 deg
+    2f   4999.2 Hz       27.9 nV  +-  16.2   lag     0.6 deg
+    3f   7498.8 Hz        5.9 nV  +-  16.9   lag  -171.3 deg
+    4f   9998.4 Hz       12.1 nV  +-  33.2   lag   142.4 deg
+    5f  12498.0 Hz       21.5 nV  +-  32.3   lag     6.6 deg
+    6f  14997.6 Hz       17.7 nV  +-  22.6   lag  -103.9 deg
+    7f  17497.2 Hz       12.5 nV  +-  36.1   lag  -116.6 deg
+    8f  19996.7 Hz       34.9 nV  +-  25.2   lag   158.0 deg
+    9f  22496.3 Hz        5.7 nV  +-  55.2   lag    11.3 deg
+  modulation on, 12 s
+    1f   2499.6 Hz      818.6 nV  +-  53.6   lag   152.6 deg
+    2f   4999.2 Hz        6.4 nV  +-  10.6   lag    88.4 deg
+    3f   7498.8 Hz      120.2 nV  +-  12.8   lag    22.5 deg
+    4f   9998.4 Hz       17.2 nV  +-  12.3   lag   133.8 deg
+    5f  12498.0 Hz      691.7 nV  +-  10.1   lag   137.7 deg
+    6f  14997.6 Hz       14.7 nV  +-  13.0   lag   -70.0 deg
+    7f  17497.2 Hz      772.6 nV  +-  14.0   lag    39.7 deg
+    8f  19996.7 Hz       61.3 nV  +-  15.7   lag   -36.7 deg
+    9f  22496.3 Hz      837.9 nV  +-  18.9   lag  -145.8 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_600mA_50percentDuty_r4.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_2500Hz_600mA_50percentDuty_r4.csv
+# round 4, 3500 Hz, 150 mA, start 13:52:15
+LIMITS OFF: DAC 300 mV
+channel d, 150 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz        9.1 nV  +-  18.7   lag    -6.9 deg
+    2f   6997.7 Hz       16.4 nV  +-  23.7   lag   142.0 deg
+    3f  10496.6 Hz       24.0 nV  +-  19.3   lag    48.8 deg
+    4f  13995.4 Hz       18.9 nV  +-  13.2   lag    -9.9 deg
+    5f  17494.3 Hz       30.6 nV  +-  32.5   lag   -84.1 deg
+    6f  20993.2 Hz       32.2 nV  +-  28.5   lag  -126.2 deg
+  modulation on, 12 s
+    1f   3498.9 Hz      205.3 nV  +-  15.2   lag   -59.9 deg
+    2f   6997.7 Hz       46.0 nV  +-  12.9   lag    34.3 deg
+    3f  10496.6 Hz      225.9 nV  +-   9.5   lag   112.8 deg
+    4f  13995.4 Hz        1.4 nV  +-   7.8   lag   -65.3 deg
+    5f  17494.3 Hz      256.8 nV  +-  11.9   lag    41.4 deg
+    6f  20993.2 Hz       20.1 nV  +-  10.5   lag  -109.9 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_150mA_50percentDuty_r4.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_150mA_50percentDuty_r4.csv
+# round 4, 3500 Hz, 300 mA, start 13:52:33
+LIMITS OFF: DAC 600 mV
+channel d, 300 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz       14.3 nV  +-  37.1   lag    15.1 deg
+    2f   6997.7 Hz       12.4 nV  +-  17.0   lag    19.7 deg
+    3f  10496.6 Hz       23.9 nV  +-  16.7   lag   -83.7 deg
+    4f  13995.4 Hz       16.3 nV  +-  14.8   lag    -6.0 deg
+    5f  17494.3 Hz       13.7 nV  +-  20.0   lag   -95.7 deg
+    6f  20993.2 Hz       33.5 nV  +-  23.3   lag   136.8 deg
+  modulation on, 11 s
+    1f   3498.9 Hz      301.4 nV  +-  13.4   lag   -62.2 deg
+    2f   6997.7 Hz        9.1 nV  +-  12.6   lag   -48.5 deg
+    3f  10496.6 Hz      502.0 nV  +-  10.9   lag   111.3 deg
+    4f  13995.4 Hz        7.2 nV  +-  10.4   lag   -81.5 deg
+    5f  17494.3 Hz      582.8 nV  +-  15.4   lag    42.2 deg
+    6f  20993.2 Hz       27.2 nV  +-  16.0   lag    20.2 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_300mA_50percentDuty_r4.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_300mA_50percentDuty_r4.csv
+# round 4, 3500 Hz, 600 mA, start 13:52:51
+LIMITS OFF: DAC 1200 mV
+channel d, 600 mA, 50 % duty, f_mod 3498.8610 Hz (p_bclk 878), gain 42 dB
+  modulation off, 3 s (noise)
+    1f   3498.9 Hz       24.8 nV  +-  33.6   lag   114.2 deg
+    2f   6997.7 Hz       27.4 nV  +-  13.7   lag  -110.0 deg
+    3f  10496.6 Hz        5.5 nV  +-  25.4   lag  -173.0 deg
+    4f  13995.4 Hz       12.9 nV  +-  24.9   lag  -179.8 deg
+    5f  17494.3 Hz       21.8 nV  +-  21.2   lag   151.4 deg
+    6f  20993.2 Hz       33.8 nV  +-  39.4   lag   -42.9 deg
+  modulation on, 12 s
+    1f   3498.9 Hz      461.5 nV  +-  15.8   lag   -61.6 deg
+    2f   6997.7 Hz       15.6 nV  +-  11.9   lag   109.0 deg
+    3f  10496.6 Hz      936.0 nV  +-  13.4   lag   106.4 deg
+    4f  13995.4 Hz       11.0 nV  +-   9.0   lag   167.6 deg
+    5f  17494.3 Hz     1049.5 nV  +-  18.7   lag    39.5 deg
+    6f  20993.2 Hz       71.1 nV  +-  15.6   lag  -156.1 deg
+  saved photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_600mA_50percentDuty_r4.json and photoacoustic-data/16_swirPointing_uncovered_desiccant_currentScan_closedCell_magnetRemoved_chD_3500Hz_600mA_50percentDuty_r4.csv

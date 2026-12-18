@@ -1,0 +1,794 @@
+{
+ "port": "COM10",
+ "started": "2026-12-17T14:28:04",
+ "logs": [],
+ "i2ctest": [
+  {
+   "type": "i2ctest",
+   "sda_pin": 16,
+   "scl_pin": 17,
+   "pad_pulls": {
+    "sda": "down",
+    "scl": "down"
+   },
+   "idle_pulldown": {
+    "sda": 1,
+    "scl": 1
+   },
+   "scl_low": {
+    "scl": 0,
+    "sda": 1
+   },
+   "sda_low": {
+    "sda": 0,
+    "scl": 1
+   },
+   "rise": {
+    "sda_us": 7,
+    "sda_polls": 0,
+    "scl_us": 4,
+    "scl_polls": 1
+   },
+   "ldac": 0,
+   "pulse_pins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "bitbang": {
+    "found": [
+     "0x60"
+    ],
+    "scl_hung": 0,
+    "first_hung_addr": "0x00",
+    "first_hung_clock": -1,
+    "sda_conflicts": 0,
+    "end": {
+     "sda": 1,
+     "scl": 1
+    }
+   },
+   "trace_0x60": {
+    "start": 3,
+    "t_us": [
+     5,
+     8,
+     13,
+     18,
+     24,
+     28,
+     29,
+     34,
+     39,
+     45,
+     49,
+     55,
+     60,
+     66,
+     70,
+     76,
+     81,
+     81,
+     87,
+     91,
+     92,
+     97,
+     102,
+     102,
+     108,
+     112,
+     118,
+     123,
+     123,
+     129,
+     133,
+     139,
+     144,
+     150,
+     154,
+     160,
+     165,
+     171,
+     175,
+     181,
+     186,
+     186,
+     192,
+     196,
+     197,
+     202,
+     207
+    ],
+    "lines": [
+     2,
+     1,
+     3,
+     1,
+     3,
+     1,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     1,
+     3,
+     1,
+     0,
+     2,
+     0,
+     1,
+     3,
+     1,
+     3,
+     1,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     1,
+     3,
+     1,
+     0,
+     2,
+     3
+    ],
+    "end": 3,
+    "status": 14,
+    "raw_intr": 1812,
+    "abrt_source": 0,
+    "txflr": 0,
+    "rxflr": 1,
+    "con": 357,
+    "enable": 1,
+    "enable_status": 1,
+    "tar": 96,
+    "io_ctrl": [
+     3,
+     3
+    ],
+    "io_status": [
+     67239936,
+     67239936
+    ]
+   },
+   "trace_0x4E": {
+    "start": 3,
+    "t_us": [
+     6,
+     10,
+     11,
+     16,
+     21,
+     21,
+     27,
+     31,
+     37,
+     42,
+     42,
+     48,
+     52,
+     58,
+     63,
+     69,
+     73,
+     74,
+     79,
+     84,
+     84,
+     90,
+     94,
+     100,
+     105,
+     105,
+     111,
+     116
+    ],
+    "lines": [
+     2,
+     0,
+     1,
+     3,
+     1,
+     0,
+     2,
+     0,
+     2,
+     0,
+     1,
+     3,
+     1,
+     3,
+     1,
+     3,
+     1,
+     0,
+     2,
+     0,
+     1,
+     3,
+     1,
+     3,
+     1,
+     0,
+     2,
+     3
+    ],
+    "end": 3,
+    "status": 6,
+    "raw_intr": 1872,
+    "abrt_source": 1,
+    "txflr": 0,
+    "rxflr": 0,
+    "con": 357,
+    "enable": 1,
+    "enable_status": 1,
+    "tar": 78,
+    "io_ctrl": [
+     3,
+     3
+    ],
+    "io_status": [
+     67239936,
+     67239936
+    ]
+   },
+   "listen": {
+    "raw_before": 16,
+    "sda_forced_low": {
+     "sda": 0,
+     "scl": 1,
+     "raw": 1040
+    },
+    "raw_after": 1552,
+    "status": 6
+   },
+   "periph": {
+    "comp_type": 1146552640,
+    "comp_version": 842019626,
+    "con": 357,
+    "ss_hcnt": 40,
+    "ss_lcnt": 47,
+    "fs_hcnt": 308,
+    "fs_lcnt": 460,
+    "spklen": 28,
+    "sda_hold": 24,
+    "pads": [
+     86,
+     86
+    ]
+   },
+   "chip": {
+    "chip_id": 805325095,
+    "version": 3,
+    "package_sel": 1
+   },
+   "scan_400k": {
+    "found": [
+     "0x60"
+    ],
+    "timeouts": 0
+   },
+   "scan_100k": {
+    "found": [
+     "0x60"
+    ],
+    "timeouts": 0
+   }
+  },
+  {
+   "type": "i2ctest",
+   "sda_pin": 16,
+   "scl_pin": 17,
+   "pad_pulls": {
+    "sda": "down",
+    "scl": "down"
+   },
+   "idle_pulldown": {
+    "sda": 1,
+    "scl": 1
+   },
+   "scl_low": {
+    "scl": 0,
+    "sda": 1
+   },
+   "sda_low": {
+    "sda": 0,
+    "scl": 1
+   },
+   "rise": {
+    "sda_us": 3,
+    "sda_polls": 0,
+    "scl_us": 4,
+    "scl_polls": 1
+   },
+   "ldac": 0,
+   "pulse_pins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "bitbang": {
+    "found": [
+     "0x60"
+    ],
+    "scl_hung": 0,
+    "first_hung_addr": "0x00",
+    "first_hung_clock": -1,
+    "sda_conflicts": 0,
+    "end": {
+     "sda": 1,
+     "scl": 1
+    }
+   },
+   "trace_0x60": {
+    "start": 3,
+    "t_us": [
+     4,
+     9,
+     9,
+     15,
+     19,
+     25,
+     30,
+     30,
+     36,
+     40,
+     46,
+     51,
+     57,
+     61,
+     67,
+     72,
+     78,
+     82,
+     83,
+     88,
+     93,
+     93,
+     99,
+     103,
+     104,
+     109,
+     114,
+     120,
+     124,
+     125,
+     130,
+     135,
+     141,
+     145,
+     151,
+     156,
+     162,
+     166,
+     172,
+     177,
+     183,
+     187,
+     188,
+     193,
+     198,
+     198,
+     204,
+     209
+    ],
+    "lines": [
+     2,
+     0,
+     1,
+     3,
+     1,
+     3,
+     1,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     1,
+     3,
+     1,
+     0,
+     2,
+     0,
+     1,
+     3,
+     1,
+     3,
+     1,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     1,
+     3,
+     1,
+     0,
+     2,
+     3
+    ],
+    "end": 3,
+    "status": 14,
+    "raw_intr": 1812,
+    "abrt_source": 0,
+    "txflr": 0,
+    "rxflr": 1,
+    "con": 357,
+    "enable": 1,
+    "enable_status": 1,
+    "tar": 96,
+    "io_ctrl": [
+     3,
+     3
+    ],
+    "io_status": [
+     67239936,
+     67239936
+    ]
+   },
+   "trace_0x4E": {
+    "start": 3,
+    "t_us": [
+     7,
+     11,
+     11,
+     17,
+     22,
+     22,
+     27,
+     32,
+     38,
+     42,
+     43,
+     49,
+     53,
+     59,
+     63,
+     70,
+     74,
+     74,
+     80,
+     84,
+     85,
+     90,
+     95,
+     101,
+     106,
+     106,
+     111,
+     116
+    ],
+    "lines": [
+     2,
+     0,
+     1,
+     3,
+     1,
+     0,
+     2,
+     0,
+     2,
+     0,
+     1,
+     3,
+     1,
+     3,
+     1,
+     3,
+     1,
+     0,
+     2,
+     0,
+     1,
+     3,
+     1,
+     3,
+     1,
+     0,
+     2,
+     3
+    ],
+    "end": 3,
+    "status": 6,
+    "raw_intr": 1872,
+    "abrt_source": 1,
+    "txflr": 0,
+    "rxflr": 0,
+    "con": 357,
+    "enable": 1,
+    "enable_status": 1,
+    "tar": 78,
+    "io_ctrl": [
+     3,
+     3
+    ],
+    "io_status": [
+     67239936,
+     67239936
+    ]
+   },
+   "listen": {
+    "raw_before": 16,
+    "sda_forced_low": {
+     "sda": 0,
+     "scl": 1,
+     "raw": 1040
+    },
+    "raw_after": 1552,
+    "status": 6
+   },
+   "periph": {
+    "comp_type": 1146552640,
+    "comp_version": 842019626,
+    "con": 357,
+    "ss_hcnt": 40,
+    "ss_lcnt": 47,
+    "fs_hcnt": 308,
+    "fs_lcnt": 460,
+    "spklen": 28,
+    "sda_hold": 24,
+    "pads": [
+     86,
+     86
+    ]
+   },
+   "chip": {
+    "chip_id": 805325095,
+    "version": 3,
+    "package_sel": 1
+   },
+   "scan_400k": {
+    "found": [
+     "0x60"
+    ],
+    "timeouts": 0
+   },
+   "scan_100k": {
+    "found": [
+     "0x60"
+    ],
+    "timeouts": 0
+   }
+  }
+ ],
+ "light_off": {
+  "type": "ack",
+  "key": "light",
+  "value": false
+ },
+ "id": {
+  "type": "id",
+  "fw": "pa-detector",
+  "version": "1.0.5-actopulser-test",
+  "proto": 2,
+  "fs": 48000,
+  "block": 4800,
+  "bits": 16,
+  "adc_bits": 24,
+  "adc": false,
+  "driver": "vccs",
+  "mod_pin": 21,
+  "bclk_per_frame": 64,
+  "fmin": 200.0,
+  "fmax": 10000.0,
+  "sysclk_hz": 76800000,
+  "hpf_hz": 12,
+  "adc_latency_samples": 17.1,
+  "mod_edge_frames": 0.5119,
+  "table_len": 4096,
+  "uid": "215B08EB90A44B9E",
+  "reset_reason": "power/reset",
+  "actopulser": true,
+  "channel": "c",
+  "max_ma": 1000,
+  "max_avg_ma": 150,
+  "max_mv": 2500,
+  "dac_vdd_mv": 3300
+ },
+ "selftest": {
+  "type": "selftest",
+  "results": [
+   {
+    "name": "adc_i2c_ack",
+    "status": "fail",
+    "detail": "I2C0 address 0x4E silent"
+   },
+   {
+    "name": "adc_register_test",
+    "status": "fail",
+    "detail": "page register write/read-back"
+   },
+   {
+    "name": "adc_reset_defaults",
+    "status": "skip",
+    "detail": "ADC not initialised"
+   },
+   {
+    "name": "adc_clock_detect",
+    "status": "fail",
+    "detail": "fs=- ratio=-1"
+   },
+   {
+    "name": "adc_active_mode",
+    "status": "fail",
+    "detail": "mode=no adc ch1=off"
+   },
+   {
+    "name": "sysclk",
+    "status": "pass",
+    "detail": "76800000 Hz (as configured), BCLK 3072000 Hz, fs 48000 Hz from integer dividers"
+   },
+   {
+    "name": "bclk_toggling",
+    "status": "pass",
+    "detail": "I2S bit clock on GP6 toggling"
+   },
+   {
+    "name": "fsync_toggling",
+    "status": "pass",
+    "detail": "I2S word select on GP7 toggling"
+   },
+   {
+    "name": "bclk_per_frame",
+    "status": "pass",
+    "detail": "64 bit clocks per frame (modulator assumes 64)"
+   },
+   {
+    "name": "block_timing",
+    "status": "pass",
+    "detail": "100000 us per 4800-frame block (expected 100000 +- 2)"
+   },
+   {
+    "name": "lockin_math",
+    "status": "pass",
+    "detail": "amplitude error 2.18e-07, phase error 1.60e-04 deg (P = 3072, 320, 15360; 240 samples)"
+   },
+   {
+    "name": "dma_overruns",
+    "status": "pass",
+    "detail": "0 DMA overruns, 0 blocks skipped by the main loop"
+   },
+   {
+    "name": "usb_tx",
+    "status": "pass",
+    "detail": "dropped 0 bursts, 0 data/log messages (USB slower than the stream)"
+   },
+   {
+    "name": "watchdog",
+    "status": "pass",
+    "detail": "1000 ms watchdog armed, last reset: power/reset"
+   },
+   {
+    "name": "adc_i2c_errors",
+    "status": "pass",
+    "detail": "0 I2C errors since boot"
+   },
+   {
+    "name": "dac_i2c_ack",
+    "status": "pass",
+    "detail": "I2C0 address 0x60 acknowledged, channel c code 0"
+   },
+   {
+    "name": "mic_noise_floor",
+    "status": "fail",
+    "detail": "input silent (-200.0 dBFS): mic dead, unpowered or open"
+   },
+   {
+    "name": "adc_overload",
+    "status": "pass",
+    "detail": "peak 0 / 32767"
+   },
+   {
+    "name": "adc_dc_offset",
+    "status": "pass",
+    "detail": "mean 0.000 % of full scale"
+   },
+   {
+    "name": "mod_pin",
+    "status": "pass",
+    "detail": "GP21 low with the light off"
+   },
+   {
+    "name": "modulator_state",
+    "status": "pass",
+    "detail": "PIO idle, P = 3072 bit clocks (1000.000 Hz), 50.0 % duty, sync off"
+   },
+   {
+    "name": "mod_sync",
+    "status": "skip",
+    "detail": "light is off"
+   },
+   {
+    "name": "light_functional",
+    "status": "skip",
+    "detail": "run the light on/off check from the PC"
+   },
+   {
+    "name": "selftest_duration",
+    "status": "pass",
+    "detail": "21 ms (the main loop must stay under 100 ms to keep every block)"
+   }
+  ]
+ },
+ "status": {
+  "type": "status",
+  "adc": {
+   "mode": "no adc",
+   "ch1_on": false,
+   "ch2_on": false,
+   "fs": "-",
+   "bclk_ratio": "invalid",
+   "clock_ok": false,
+   "int_latch": 0
+  },
+  "adc_ok": false,
+  "freq": 1000.0,
+  "p_bclk": 3072,
+  "gain_db": 12.0,
+  "light": false,
+  "streaming": true,
+  "burst": 1,
+  "heartbeat_s": 5,
+  "seq": 449,
+  "overruns": 0,
+  "blocks_skipped": 0,
+  "i2c_errors": 0,
+  "tx_drop_burst": 0,
+  "tx_drop_data": 0,
+  "mod_sync": "off",
+  "mod_seq": 0,
+  "block_period_us": 100000,
+  "uptime_s": 45,
+  "hpf_hz": 12,
+  "ch2": false,
+  "sysclk_hz": 76800000,
+  "mod_w_entry": 0,
+  "mod_w_armed": 0,
+  "mod_arm_us": 0,
+  "channel": "c",
+  "mod_pin": 21,
+  "current_ma": 0,
+  "duty": 50.0,
+  "micbias": true,
+  "input": 1,
+  "zin": 2500,
+  "dac_mv": 0,
+  "dac_ref": "int",
+  "adc_recoveries": 0,
+  "i2c_recoveries": 0,
+  "i2c_lines": "SDA high, SCL high"
+ }
+}

@@ -23,4 +23,3 @@ doc/hw-v2-plan.md
 # recorded sweeps, created where the GUI is launched
 photoacoustic-data/
 # ActoPulser test build, its data and lab notebook, kept on this machine only
-pa-actopulser/

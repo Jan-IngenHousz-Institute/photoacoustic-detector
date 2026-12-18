@@ -1,0 +1,319 @@
+{
+ "port": "COM10",
+ "started": "2026-12-17T14:13:07",
+ "replies": {
+  "light off": {
+   "type": "ack",
+   "key": "light",
+   "value": false
+  },
+  "id": {
+   "type": "id",
+   "fw": "pa-detector",
+   "version": "1.0.4-actopulser-test",
+   "proto": 2,
+   "fs": 48000,
+   "block": 4800,
+   "bits": 16,
+   "adc_bits": 24,
+   "adc": false,
+   "driver": "vccs",
+   "mod_pin": 21,
+   "bclk_per_frame": 64,
+   "fmin": 200.0,
+   "fmax": 10000.0,
+   "sysclk_hz": 76800000,
+   "hpf_hz": 12,
+   "adc_latency_samples": 17.1,
+   "mod_edge_frames": 0.5119,
+   "table_len": 4096,
+   "uid": "215B08EB90A44B9E",
+   "reset_reason": "power/reset",
+   "actopulser": true,
+   "channel": "c",
+   "max_ma": 1000,
+   "max_avg_ma": 150,
+   "max_mv": 2500,
+   "dac_vdd_mv": 3300
+  },
+  "set current 0": {
+   "type": "error",
+   "msg": "current: DAC write/read-back failed"
+  },
+  "selftest": {
+   "type": "selftest",
+   "results": [
+    {
+     "name": "adc_i2c_ack",
+     "status": "fail",
+     "detail": "I2C0 address 0x4E silent"
+    },
+    {
+     "name": "adc_register_test",
+     "status": "fail",
+     "detail": "page register write/read-back"
+    },
+    {
+     "name": "adc_reset_defaults",
+     "status": "skip",
+     "detail": "ADC not initialised"
+    },
+    {
+     "name": "adc_clock_detect",
+     "status": "fail",
+     "detail": "fs=- ratio=-1"
+    },
+    {
+     "name": "adc_active_mode",
+     "status": "fail",
+     "detail": "mode=no adc ch1=off"
+    },
+    {
+     "name": "sysclk",
+     "status": "pass",
+     "detail": "76800000 Hz (as configured), BCLK 3072000 Hz, fs 48000 Hz from integer dividers"
+    },
+    {
+     "name": "bclk_toggling",
+     "status": "pass",
+     "detail": "I2S bit clock on GP6 toggling"
+    },
+    {
+     "name": "fsync_toggling",
+     "status": "pass",
+     "detail": "I2S word select on GP7 toggling"
+    },
+    {
+     "name": "bclk_per_frame",
+     "status": "pass",
+     "detail": "64 bit clocks per frame (modulator assumes 64)"
+    },
+    {
+     "name": "block_timing",
+     "status": "pass",
+     "detail": "100000 us per 4800-frame block (expected 100000 +- 2)"
+    },
+    {
+     "name": "lockin_math",
+     "status": "pass",
+     "detail": "amplitude error 2.18e-07, phase error 1.60e-04 deg (P = 3072, 320, 15360; 240 samples)"
+    },
+    {
+     "name": "dma_overruns",
+     "status": "pass",
+     "detail": "0 DMA overruns, 0 blocks skipped by the main loop"
+    },
+    {
+     "name": "usb_tx",
+     "status": "pass",
+     "detail": "dropped 0 bursts, 0 data/log messages (USB slower than the stream)"
+    },
+    {
+     "name": "watchdog",
+     "status": "pass",
+     "detail": "1000 ms watchdog armed, last reset: power/reset"
+    },
+    {
+     "name": "adc_i2c_errors",
+     "status": "pass",
+     "detail": "0 I2C errors since boot"
+    },
+    {
+     "name": "mic_noise_floor",
+     "status": "fail",
+     "detail": "input silent (-200.0 dBFS): mic dead, unpowered or open"
+    },
+    {
+     "name": "adc_overload",
+     "status": "pass",
+     "detail": "peak 0 / 32767"
+    },
+    {
+     "name": "adc_dc_offset",
+     "status": "pass",
+     "detail": "mean 0.000 % of full scale"
+    },
+    {
+     "name": "mod_pin",
+     "status": "pass",
+     "detail": "GP21 low with the light off"
+    },
+    {
+     "name": "modulator_state",
+     "status": "pass",
+     "detail": "PIO idle, P = 3072 bit clocks (1000.000 Hz), 50.0 % duty, sync off"
+    },
+    {
+     "name": "mod_sync",
+     "status": "skip",
+     "detail": "light is off"
+    },
+    {
+     "name": "light_functional",
+     "status": "skip",
+     "detail": "run the light on/off check from the PC"
+    },
+    {
+     "name": "selftest_duration",
+     "status": "pass",
+     "detail": "22 ms (the main loop must stay under 100 ms to keep every block)"
+    }
+   ]
+  },
+  "dump": {
+   "type": "regs",
+   "regs": {}
+  },
+  "status_end": {
+   "type": "status",
+   "adc": {
+    "mode": "no adc",
+    "ch1_on": false,
+    "ch2_on": false,
+    "fs": "-",
+    "bclk_ratio": "invalid",
+    "clock_ok": false,
+    "int_latch": 0
+   },
+   "adc_ok": false,
+   "freq": 1000.0,
+   "p_bclk": 3072,
+   "gain_db": 12.0,
+   "light": false,
+   "streaming": true,
+   "burst": 1,
+   "heartbeat_s": 5,
+   "seq": 2340,
+   "overruns": 0,
+   "blocks_skipped": 0,
+   "i2c_errors": 0,
+   "tx_drop_burst": 0,
+   "tx_drop_data": 0,
+   "mod_sync": "off",
+   "mod_seq": 0,
+   "block_period_us": 100000,
+   "uptime_s": 234,
+   "hpf_hz": 12,
+   "ch2": false,
+   "sysclk_hz": 76800000,
+   "mod_w_entry": 0,
+   "mod_w_armed": 0,
+   "mod_arm_us": 0,
+   "channel": "c",
+   "mod_pin": 21,
+   "current_ma": 0,
+   "duty": 50.0,
+   "micbias": true,
+   "input": 1,
+   "zin": 2500,
+   "dac_mv": 0,
+   "dac_ref": "int",
+   "adc_recoveries": 0,
+   "i2c_recoveries": 0,
+   "i2c_lines": "SDA high, SCL high"
+  }
+ },
+ "logs": [],
+ "data": [
+  {
+   "seq": 2333,
+   "rms_db": -200.0,
+   "amp_db": -200.0,
+   "peak": 0,
+   "clk": false,
+   "dc": 0.0,
+   "ovl": false,
+   "light": false
+  },
+  {
+   "seq": 2334,
+   "rms_db": -200.0,
+   "amp_db": -200.0,
+   "peak": 0,
+   "clk": false,
+   "dc": 0.0,
+   "ovl": false,
+   "light": false
+  },
+  {
+   "seq": 2335,
+   "rms_db": -200.0,
+   "amp_db": -200.0,
+   "peak": 0,
+   "clk": false,
+   "dc": 0.0,
+   "ovl": false,
+   "light": false
+  },
+  {
+   "seq": 2336,
+   "rms_db": -200.0,
+   "amp_db": -200.0,
+   "peak": 0,
+   "clk": false,
+   "dc": 0.0,
+   "ovl": false,
+   "light": false
+  },
+  {
+   "seq": 2337,
+   "rms_db": -200.0,
+   "amp_db": -200.0,
+   "peak": 0,
+   "clk": false,
+   "dc": 0.0,
+   "ovl": false,
+   "light": false
+  },
+  {
+   "seq": 2338,
+   "rms_db": -200.0,
+   "amp_db": -200.0,
+   "peak": 0,
+   "clk": false,
+   "dc": 0.0,
+   "ovl": false,
+   "light": false
+  },
+  {
+   "seq": 2339,
+   "rms_db": -200.0,
+   "amp_db": -200.0,
+   "peak": 0,
+   "clk": false,
+   "dc": 0.0,
+   "ovl": false,
+   "light": false
+  },
+  {
+   "seq": 2340,
+   "rms_db": -200.0,
+   "amp_db": -200.0,
+   "peak": 0,
+   "clk": false,
+   "dc": 0.0,
+   "ovl": false,
+   "light": false
+  },
+  {
+   "seq": 2341,
+   "rms_db": -200.0,
+   "amp_db": -200.0,
+   "peak": 0,
+   "clk": false,
+   "dc": 0.0,
+   "ovl": false,
+   "light": false
+  },
+  {
+   "seq": 2342,
+   "rms_db": -200.0,
+   "amp_db": -200.0,
+   "peak": 0,
+   "clk": false,
+   "dc": 0.0,
+   "ovl": false,
+   "light": false
+  }
+ ]
+}
